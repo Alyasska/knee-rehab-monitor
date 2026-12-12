@@ -1,0 +1,605 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-12T20:39:55",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "carrier.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7823 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U1",
+                    "pos": {
+                        "x": 121.886,
+                        "y": 109.212
+                    },
+                    "uuid": "3210dc6f-16e4-4348-9844-6dba7aaf151a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of U1",
+                    "pos": {
+                        "x": 121.886,
+                        "y": 109.212
+                    },
+                    "uuid": "3210dc6f-16e4-4348-9844-6dba7aaf151a"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 121.587,
+                        "y": 117.975
+                    },
+                    "uuid": "8254350c-50f2-4702-85cd-9cc163612a2e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 136.892164,
+                        "y": 115.56
+                    },
+                    "uuid": "5b904485-d0e2-40e2-9b7f-028842ed1281"
+                },
+                {
+                    "description": "Reference field of J1",
+                    "pos": {
+                        "x": 137.3,
+                        "y": 115.62
+                    },
+                    "uuid": "7660282b-dc3e-4309-a7e2-7fa7d62ccf49"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 100.632,
+                        "y": 104.005
+                    },
+                    "uuid": "f075034b-f533-4cc4-98d8-1d7a0f76281d"
+                },
+                {
+                    "description": "Pad 21 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 101.8131,
+                        "y": 114.8
+                    },
+                    "uuid": "f35829c5-baf8-4c06-adcc-fc123e14e976"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 100.632,
+                        "y": 104.005
+                    },
+                    "uuid": "f075034b-f533-4cc4-98d8-1d7a0f76281d"
+                },
+                {
+                    "description": "Pad 22 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 101.8131,
+                        "y": 116.705
+                    },
+                    "uuid": "c886ebc8-9821-44b3-90bf-e5d4781962c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 119.88
+                    },
+                    "uuid": "fdb043b0-1749-4d49-844b-4a82c22a496f"
+                },
+                {
+                    "description": "Pad 11 [MOSI] of U1 on F.Cu",
+                    "pos": {
+                        "x": 111.05,
+                        "y": 119.1
+                    },
+                    "uuid": "dfaf268c-3469-4282-8089-3a0e41e5a50b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 119.88
+                    },
+                    "uuid": "fdb043b0-1749-4d49-844b-4a82c22a496f"
+                },
+                {
+                    "description": "Pad 12 [3V3] of U1 on F.Cu",
+                    "pos": {
+                        "x": 113.59,
+                        "y": 119.1
+                    },
+                    "uuid": "cd5ecebc-0411-4e60-b671-2f4fff9972c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 119.88
+                    },
+                    "uuid": "fdb043b0-1749-4d49-844b-4a82c22a496f"
+                },
+                {
+                    "description": "Pad 13 [GND] of U1 on F.Cu",
+                    "pos": {
+                        "x": 116.13,
+                        "y": 119.1
+                    },
+                    "uuid": "600ff3d6-5b0a-4667-aff8-0b5f967b098c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 119.88
+                    },
+                    "uuid": "fdb043b0-1749-4d49-844b-4a82c22a496f"
+                },
+                {
+                    "description": "Pad 14 [VBUS] of U1 on F.Cu",
+                    "pos": {
+                        "x": 118.67,
+                        "y": 119.1
+                    },
+                    "uuid": "a4f7a364-7922-405e-be54-ef69336c5960"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 119.88
+                    },
+                    "uuid": "fdb043b0-1749-4d49-844b-4a82c22a496f"
+                },
+                {
+                    "description": "Pad 8 [ADS_CS] of U1 on F.Cu",
+                    "pos": {
+                        "x": 103.43,
+                        "y": 119.1
+                    },
+                    "uuid": "e95c5b20-a1b1-4959-9b99-f28ebc688f03"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 119.88
+                    },
+                    "uuid": "fdb043b0-1749-4d49-844b-4a82c22a496f"
+                },
+                {
+                    "description": "Pad 9 [SCK] of U1 on F.Cu",
+                    "pos": {
+                        "x": 105.97,
+                        "y": 119.1
+                    },
+                    "uuid": "fc839b50-9c78-4905-a420-48047792565a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 119.88
+                    },
+                    "uuid": "fdb043b0-1749-4d49-844b-4a82c22a496f"
+                },
+                {
+                    "description": "Pad 10 [MISO] of U1 on F.Cu",
+                    "pos": {
+                        "x": 108.51,
+                        "y": 119.1
+                    },
+                    "uuid": "12bd8186-77b4-4ab4-a1fb-339682741709"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 104.005
+                    },
+                    "uuid": "b00a69a2-ce1b-4d20-9746-65815181c42b"
+                },
+                {
+                    "description": "Pad 7 [ADS_DRDY] of U1 on F.Cu",
+                    "pos": {
+                        "x": 103.43,
+                        "y": 102.935
+                    },
+                    "uuid": "6456ae1c-3bf5-42d2-987e-f899d65bc661"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 117.975
+                    },
+                    "uuid": "613caee3-d954-4fbf-afcd-7fea775b1456"
+                },
+                {
+                    "description": "Pad 8 [ADS_CS] of U1 on F.Cu",
+                    "pos": {
+                        "x": 103.43,
+                        "y": 119.1
+                    },
+                    "uuid": "e95c5b20-a1b1-4959-9b99-f28ebc688f03"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 102.1
+                    },
+                    "uuid": "85d24c23-f188-4f1a-b242-bcf1de7c3c38"
+                },
+                {
+                    "description": "Pad 3 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 113.59,
+                        "y": 102.935
+                    },
+                    "uuid": "3a2de758-ab37-42a3-bc1e-a61363053a58"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 102.1
+                    },
+                    "uuid": "85d24c23-f188-4f1a-b242-bcf1de7c3c38"
+                },
+                {
+                    "description": "Pad 4 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 111.05,
+                        "y": 102.935
+                    },
+                    "uuid": "7af4fe56-57e7-4a47-9f89-27bf8079f76f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 102.1
+                    },
+                    "uuid": "85d24c23-f188-4f1a-b242-bcf1de7c3c38"
+                },
+                {
+                    "description": "Pad 5 [ADS_RST] of U1 on F.Cu",
+                    "pos": {
+                        "x": 108.51,
+                        "y": 102.935
+                    },
+                    "uuid": "8405ea72-5646-425c-97de-3fbfae0d801e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 102.1
+                    },
+                    "uuid": "85d24c23-f188-4f1a-b242-bcf1de7c3c38"
+                },
+                {
+                    "description": "Pad 6 [ADS_START] of U1 on F.Cu",
+                    "pos": {
+                        "x": 105.97,
+                        "y": 102.935
+                    },
+                    "uuid": "c396dcb5-0c33-43a3-99e2-c4e1aa3dbb57"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 102.1
+                    },
+                    "uuid": "85d24c23-f188-4f1a-b242-bcf1de7c3c38"
+                },
+                {
+                    "description": "Pad 7 [ADS_DRDY] of U1 on F.Cu",
+                    "pos": {
+                        "x": 103.43,
+                        "y": 102.935
+                    },
+                    "uuid": "6456ae1c-3bf5-42d2-987e-f899d65bc661"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 102.1
+                    },
+                    "uuid": "85d24c23-f188-4f1a-b242-bcf1de7c3c38"
+                },
+                {
+                    "description": "Pad 1 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 118.67,
+                        "y": 102.935
+                    },
+                    "uuid": "447e6345-7758-46ea-9e60-ff96537bc5cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.537,
+                        "y": 102.1
+                    },
+                    "uuid": "85d24c23-f188-4f1a-b242-bcf1de7c3c38"
+                },
+                {
+                    "description": "Pad 2 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 116.13,
+                        "y": 102.935
+                    },
+                    "uuid": "2928291a-10eb-4d6e-a17c-f5dde1a3ac6d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 119.685999,
+                        "y": 104.005001
+                    },
+                    "uuid": "9a8f285e-62f3-4ad7-af9a-41f15ba32773"
+                },
+                {
+                    "description": "Pad 1 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 118.67,
+                        "y": 102.935
+                    },
+                    "uuid": "447e6345-7758-46ea-9e60-ff96537bc5cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 119.68195,
+                        "y": 117.97495
+                    },
+                    "uuid": "ea209722-92c6-4a78-b187-f65564c6c6d2"
+                },
+                {
+                    "description": "Pad 14 [VBUS] of U1 on F.Cu",
+                    "pos": {
+                        "x": 118.67,
+                        "y": 119.1
+                    },
+                    "uuid": "a4f7a364-7922-405e-be54-ef69336c5960"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U2",
+                    "pos": {
+                        "x": 131.5,
+                        "y": 115.85
+                    },
+                    "uuid": "9923462c-9825-44ab-bc33-4c50cd1b1699"
+                },
+                {
+                    "description": "Pad 2 [GND] of C6 on F.Cu",
+                    "pos": {
+                        "x": 130.9,
+                        "y": 116.32
+                    },
+                    "uuid": "dc863db1-52e0-4e9e-b690-5f4421e8cab9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of J1",
+                    "pos": {
+                        "x": 137.3,
+                        "y": 115.62
+                    },
+                    "uuid": "7660282b-dc3e-4309-a7e2-7fa7d62ccf49"
+                },
+                {
+                    "description": "Pad 2 [PGA1P] of C1 on F.Cu",
+                    "pos": {
+                        "x": 137.48,
+                        "y": 115.2
+                    },
+                    "uuid": "00f4a9e4-a4f3-409c-94e4-25eda9a406bb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

@@ -1,0 +1,2607 @@
+{
+ "split": {
+  "dev": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "test": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ "reference": "v3: start of extension .. start of return, orientation from the angle range",
+ "window_coverage": {
+  "dev": 0.641,
+  "test": 0.578
+ },
+ "methods": {
+  "hodges_tuned": {
+   "params": {
+    "k": 8,
+    "lpf": 50.0,
+    "hold_ms": 25,
+    "off_ms": 150
+   },
+   "decision_delay_ms": 25,
+   "dev": {
+    "reps": 16,
+    "tp": 14,
+    "fn": 2,
+    "fp": 0,
+    "fp_outside": 0,
+    "fp_duplicate": 0,
+    "sensitivity": 0.875,
+    "ppv": 1.0,
+    "f1": 0.933,
+    "onset_minus_movement_ms": {
+     "median": -16,
+     "p25": -90,
+     "p75": 686
+    },
+    "timed": 9,
+    "timed_share": 0.562
+   },
+   "test": {
+    "reps": 43,
+    "tp": 42,
+    "fn": 1,
+    "fp": 10,
+    "fp_outside": 5,
+    "fp_duplicate": 5,
+    "sensitivity": 0.977,
+    "ppv": 0.808,
+    "f1": 0.884,
+    "onset_minus_movement_ms": {
+     "median": 382,
+     "p25": -37,
+     "p75": 617
+    },
+    "timed": 8,
+    "timed_share": 0.186
+   },
+   "test_by_group": {
+    "N": {
+     "reps": 23,
+     "tp": 23,
+     "fn": 0,
+     "fp": 1,
+     "fp_outside": 1,
+     "fp_duplicate": 0,
+     "sensitivity": 1.0,
+     "ppv": 0.958,
+     "f1": 0.979,
+     "onset_minus_movement_ms": {
+      "median": 383,
+      "p25": 116,
+      "p75": 558
+     },
+     "timed": 6,
+     "timed_share": 0.261
+    },
+    "A": {
+     "reps": 20,
+     "tp": 19,
+     "fn": 1,
+     "fp": 9,
+     "fp_outside": 4,
+     "fp_duplicate": 5,
+     "sensitivity": 0.95,
+     "ppv": 0.679,
+     "f1": 0.792,
+     "onset_minus_movement_ms": {
+      "median": 362,
+      "p25": -80,
+      "p75": 768
+     },
+     "timed": 2,
+     "timed_share": 0.1
+    }
+   },
+   "test_records": [
+    {
+     "file": "10Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      25,
+      383,
+      -73,
+      270
+     ]
+    },
+    {
+     "file": "11Nsen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 1,
+     "fp_outside": 1,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      693,
+      695
+     ]
+    },
+    {
+     "file": "5Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -101,
+      -99,
+      -64
+     ]
+    },
+    {
+     "file": "6Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      470,
+      609,
+      547,
+      570
+     ]
+    },
+    {
+     "file": "7Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      247,
+      512,
+      297,
+      -132
+     ]
+    },
+    {
+     "file": "8Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      487,
+      620,
+      206
+     ]
+    },
+    {
+     "file": "9Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      587,
+      380,
+      404
+     ]
+    },
+    {
+     "file": "10Asen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      268,
+      362,
+      202,
+      551
+     ]
+    },
+    {
+     "file": "11Asen.txt",
+     "tp": 2,
+     "fn": 1,
+     "fp": 2,
+     "fp_outside": 0,
+     "fp_duplicate": 2,
+     "onset_minus_movement_ms": [
+      -389,
+      -462
+     ]
+    },
+    {
+     "file": "5Asen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      761,
+      1939,
+      1135,
+      1043
+     ]
+    },
+    {
+     "file": "6Asen.txt",
+     "tp": 5,
+     "fn": 0,
+     "fp": 5,
+     "fp_outside": 3,
+     "fp_duplicate": 2,
+     "onset_minus_movement_ms": [
+      -342,
+      739,
+      298,
+      776,
+      745
+     ]
+    },
+    {
+     "file": "7Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      2213
+     ]
+    },
+    {
+     "file": "8Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 2,
+     "fp_outside": 1,
+     "fp_duplicate": 1,
+     "onset_minus_movement_ms": [
+      -337
+     ]
+    },
+    {
+     "file": "9Asen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -58,
+      -102
+     ]
+    }
+   ],
+   "chance": {
+    "sensitivity": 0.531,
+    "ppv": 0.434
+   },
+   "shifted_reference": {
+    "sensitivity": 0.257,
+    "ppv": 0.17
+   },
+   "synthetic": {
+    "0dB": {
+     "noticed": 0.0,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": null
+    },
+    "3dB": {
+     "noticed": 0.01,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 978
+    },
+    "6dB": {
+     "noticed": 0.42,
+     "timed": 0.06,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 594
+    },
+    "10dB": {
+     "noticed": 1.0,
+     "timed": 0.78,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 66
+    },
+    "20dB": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 3
+    },
+    "10dB_ramp300ms": {
+     "noticed": 1.0,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 314
+    },
+    "10dB_burst30pct": {
+     "noticed": 1.0,
+     "timed": 0.86,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 50
+    }
+   }
+  },
+  "hodges_published": {
+   "params": {
+    "k": 3,
+    "lpf": 50.0,
+    "hold_ms": 25,
+    "off_ms": 150
+   },
+   "decision_delay_ms": 25,
+   "dev": {
+    "reps": 16,
+    "tp": 12,
+    "fn": 4,
+    "fp": 8,
+    "fp_outside": 6,
+    "fp_duplicate": 2,
+    "sensitivity": 0.75,
+    "ppv": 0.6,
+    "f1": 0.667,
+    "onset_minus_movement_ms": {
+     "median": -124,
+     "p25": -160,
+     "p75": -6
+    },
+    "timed": 9,
+    "timed_share": 0.562
+   },
+   "test": {
+    "reps": 43,
+    "tp": 36,
+    "fn": 7,
+    "fp": 10,
+    "fp_outside": 8,
+    "fp_duplicate": 2,
+    "sensitivity": 0.837,
+    "ppv": 0.783,
+    "f1": 0.809,
+    "onset_minus_movement_ms": {
+     "median": -70,
+     "p25": -150,
+     "p75": 186
+    },
+    "timed": 19,
+    "timed_share": 0.442
+   },
+   "test_by_group": {
+    "N": {
+     "reps": 23,
+     "tp": 18,
+     "fn": 5,
+     "fp": 1,
+     "fp_outside": 1,
+     "fp_duplicate": 0,
+     "sensitivity": 0.783,
+     "ppv": 0.947,
+     "f1": 0.857,
+     "onset_minus_movement_ms": {
+      "median": -70,
+      "p25": -106,
+      "p75": 4
+     },
+     "timed": 15,
+     "timed_share": 0.652
+    },
+    "A": {
+     "reps": 20,
+     "tp": 18,
+     "fn": 2,
+     "fp": 9,
+     "fp_outside": 7,
+     "fp_duplicate": 2,
+     "sensitivity": 0.9,
+     "ppv": 0.667,
+     "f1": 0.766,
+     "onset_minus_movement_ms": {
+      "median": 28,
+      "p25": -332,
+      "p75": 451
+     },
+     "timed": 4,
+     "timed_share": 0.2
+    }
+   },
+   "test_records": [
+    {
+     "file": "10Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -41,
+      -3,
+      -74,
+      -128
+     ]
+    },
+    {
+     "file": "11Nsen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -65,
+      450
+     ]
+    },
+    {
+     "file": "5Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -102,
+      -101,
+      -107
+     ]
+    },
+    {
+     "file": "6Nsen.txt",
+     "tp": 3,
+     "fn": 1,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      106,
+      37,
+      -125
+     ]
+    },
+    {
+     "file": "7Nsen.txt",
+     "tp": 3,
+     "fn": 1,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      173,
+      7,
+      -56
+     ]
+    },
+    {
+     "file": "8Nsen.txt",
+     "tp": 1,
+     "fn": 2,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -309
+     ]
+    },
+    {
+     "file": "9Nsen.txt",
+     "tp": 2,
+     "fn": 1,
+     "fp": 1,
+     "fp_outside": 1,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -264,
+      -90
+     ]
+    },
+    {
+     "file": "10Asen.txt",
+     "tp": 3,
+     "fn": 1,
+     "fp": 2,
+     "fp_outside": 2,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -289,
+      -216,
+      507
+     ]
+    },
+    {
+     "file": "11Asen.txt",
+     "tp": 2,
+     "fn": 1,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -391,
+      -469
+     ]
+    },
+    {
+     "file": "5Asen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      449,
+      325,
+      224,
+      452
+     ]
+    },
+    {
+     "file": "6Asen.txt",
+     "tp": 5,
+     "fn": 0,
+     "fp": 6,
+     "fp_outside": 4,
+     "fp_duplicate": 2,
+     "onset_minus_movement_ms": [
+      -352,
+      682,
+      -346,
+      704,
+      167
+     ]
+    },
+    {
+     "file": "7Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      1254
+     ]
+    },
+    {
+     "file": "8Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 1,
+     "fp_outside": 1,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -516
+     ]
+    },
+    {
+     "file": "9Asen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -116,
+      -110
+     ]
+    }
+   ],
+   "chance": {
+    "sensitivity": 0.48,
+    "ppv": 0.442
+   },
+   "shifted_reference": {
+    "sensitivity": 0.457,
+    "ppv": 0.34
+   },
+   "synthetic": {
+    "0dB": {
+     "noticed": 0.76,
+     "timed": 0.07,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 619
+    },
+    "3dB": {
+     "noticed": 1.0,
+     "timed": 0.53,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 142
+    },
+    "6dB": {
+     "noticed": 1.0,
+     "timed": 0.97,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 28
+    },
+    "10dB": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 5
+    },
+    "20dB": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 2
+    },
+    "10dB_ramp300ms": {
+     "noticed": 1.0,
+     "timed": 0.29,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 168
+    },
+    "10dB_burst30pct": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 4
+    }
+   }
+  },
+  "tkeo_tuned": {
+   "params": {
+    "k": 20,
+    "lpf": 50.0,
+    "hold_ms": 25,
+    "off_ms": 150
+   },
+   "decision_delay_ms": 25,
+   "dev": {
+    "reps": 16,
+    "tp": 14,
+    "fn": 2,
+    "fp": 0,
+    "fp_outside": 0,
+    "fp_duplicate": 0,
+    "sensitivity": 0.875,
+    "ppv": 1.0,
+    "f1": 0.933,
+    "onset_minus_movement_ms": {
+     "median": 211,
+     "p25": 34,
+     "p75": 1156
+    },
+    "timed": 5,
+    "timed_share": 0.312
+   },
+   "test": {
+    "reps": 43,
+    "tp": 43,
+    "fn": 0,
+    "fp": 2,
+    "fp_outside": 1,
+    "fp_duplicate": 1,
+    "sensitivity": 1.0,
+    "ppv": 0.956,
+    "f1": 0.977,
+    "onset_minus_movement_ms": {
+     "median": 487,
+     "p25": 128,
+     "p75": 682
+    },
+    "timed": 9,
+    "timed_share": 0.209
+   },
+   "test_by_group": {
+    "N": {
+     "reps": 23,
+     "tp": 23,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "sensitivity": 1.0,
+     "ppv": 1.0,
+     "f1": 1.0,
+     "onset_minus_movement_ms": {
+      "median": 451,
+      "p25": 224,
+      "p75": 528
+     },
+     "timed": 5,
+     "timed_share": 0.217
+    },
+    "A": {
+     "reps": 20,
+     "tp": 20,
+     "fn": 0,
+     "fp": 2,
+     "fp_outside": 1,
+     "fp_duplicate": 1,
+     "sensitivity": 1.0,
+     "ppv": 0.909,
+     "f1": 0.952,
+     "onset_minus_movement_ms": {
+      "median": 571,
+      "p25": 1,
+      "p75": 751
+     },
+     "timed": 4,
+     "timed_share": 0.2
+    }
+   },
+   "test_records": [
+    {
+     "file": "10Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      300,
+      519,
+      404,
+      451
+     ]
+    },
+    {
+     "file": "11Nsen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      640,
+      606
+     ]
+    },
+    {
+     "file": "5Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -56,
+      83,
+      -28
+     ]
+    },
+    {
+     "file": "6Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      683,
+      680,
+      803,
+      533
+     ]
+    },
+    {
+     "file": "7Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      514,
+      512,
+      297,
+      279
+     ]
+    },
+    {
+     "file": "8Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      487,
+      523,
+      403
+     ]
+    },
+    {
+     "file": "9Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      87,
+      168,
+      70
+     ]
+    },
+    {
+     "file": "10Asen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      272,
+      383,
+      359,
+      587
+     ]
+    },
+    {
+     "file": "11Asen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -81,
+      -15,
+      -406
+     ]
+    },
+    {
+     "file": "5Asen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      760,
+      555,
+      749,
+      717
+     ]
+    },
+    {
+     "file": "6Asen.txt",
+     "tp": 5,
+     "fn": 0,
+     "fp": 1,
+     "fp_outside": 0,
+     "fp_duplicate": 1,
+     "onset_minus_movement_ms": [
+      -336,
+      877,
+      718,
+      756,
+      746
+     ]
+    },
+    {
+     "file": "7Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      1953
+     ]
+    },
+    {
+     "file": "8Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 1,
+     "fp_outside": 1,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      892
+     ]
+    },
+    {
+     "file": "9Asen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -96,
+      6
+     ]
+    }
+   ],
+   "chance": {
+    "sensitivity": 0.495,
+    "ppv": 0.467
+   },
+   "shifted_reference": {
+    "sensitivity": 0.143,
+    "ppv": 0.109
+   },
+   "synthetic": {
+    "0dB": {
+     "noticed": 0.0,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": null
+    },
+    "3dB": {
+     "noticed": 0.0,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": null
+    },
+    "6dB": {
+     "noticed": 0.0,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": null
+    },
+    "10dB": {
+     "noticed": 0.72,
+     "timed": 0.09,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 596
+    },
+    "20dB": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 4
+    },
+    "10dB_ramp300ms": {
+     "noticed": 0.71,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 721
+    },
+    "10dB_burst30pct": {
+     "noticed": 0.71,
+     "timed": 0.07,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 707
+    }
+   }
+  },
+  "tkeo_published": {
+   "params": {
+    "k": 3,
+    "lpf": 50.0,
+    "hold_ms": 25,
+    "off_ms": 150
+   },
+   "decision_delay_ms": 25,
+   "dev": {
+    "reps": 16,
+    "tp": 11,
+    "fn": 5,
+    "fp": 6,
+    "fp_outside": 6,
+    "fp_duplicate": 0,
+    "sensitivity": 0.688,
+    "ppv": 0.647,
+    "f1": 0.667,
+    "onset_minus_movement_ms": {
+     "median": -118,
+     "p25": -128,
+     "p75": 44
+    },
+    "timed": 9,
+    "timed_share": 0.562
+   },
+   "test": {
+    "reps": 43,
+    "tp": 37,
+    "fn": 6,
+    "fp": 11,
+    "fp_outside": 8,
+    "fp_duplicate": 3,
+    "sensitivity": 0.86,
+    "ppv": 0.771,
+    "f1": 0.813,
+    "onset_minus_movement_ms": {
+     "median": -41,
+     "p25": -115,
+     "p75": 169
+    },
+    "timed": 21,
+    "timed_share": 0.488
+   },
+   "test_by_group": {
+    "N": {
+     "reps": 23,
+     "tp": 20,
+     "fn": 3,
+     "fp": 1,
+     "fp_outside": 1,
+     "fp_duplicate": 0,
+     "sensitivity": 0.87,
+     "ppv": 0.952,
+     "f1": 0.909,
+     "onset_minus_movement_ms": {
+      "median": -46,
+      "p25": -104,
+      "p75": 110
+     },
+     "timed": 16,
+     "timed_share": 0.696
+    },
+    "A": {
+     "reps": 20,
+     "tp": 17,
+     "fn": 3,
+     "fp": 10,
+     "fp_outside": 7,
+     "fp_duplicate": 3,
+     "sensitivity": 0.85,
+     "ppv": 0.63,
+     "f1": 0.723,
+     "onset_minus_movement_ms": {
+      "median": 71,
+      "p25": -240,
+      "p75": 313
+     },
+     "timed": 5,
+     "timed_share": 0.25
+    }
+   },
+   "test_records": [
+    {
+     "file": "10Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -41,
+      -50,
+      -74,
+      -121
+     ]
+    },
+    {
+     "file": "11Nsen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 1,
+     "fp_outside": 1,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -9,
+      282
+     ]
+    },
+    {
+     "file": "5Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -101,
+      -104,
+      -105
+     ]
+    },
+    {
+     "file": "6Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      119,
+      107,
+      37,
+      149
+     ]
+    },
+    {
+     "file": "7Nsen.txt",
+     "tp": 3,
+     "fn": 1,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      29,
+      169,
+      -92
+     ]
+    },
+    {
+     "file": "8Nsen.txt",
+     "tp": 2,
+     "fn": 1,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -193,
+      306
+     ]
+    },
+    {
+     "file": "9Nsen.txt",
+     "tp": 2,
+     "fn": 1,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -296,
+      -485
+     ]
+    },
+    {
+     "file": "10Asen.txt",
+     "tp": 2,
+     "fn": 2,
+     "fp": 3,
+     "fp_outside": 3,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -240,
+      450
+     ]
+    },
+    {
+     "file": "11Asen.txt",
+     "tp": 2,
+     "fn": 1,
+     "fp": 1,
+     "fp_outside": 0,
+     "fp_duplicate": 1,
+     "onset_minus_movement_ms": [
+      -83,
+      -468
+     ]
+    },
+    {
+     "file": "5Asen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      159,
+      313,
+      71,
+      238
+     ]
+    },
+    {
+     "file": "6Asen.txt",
+     "tp": 5,
+     "fn": 0,
+     "fp": 4,
+     "fp_outside": 2,
+     "fp_duplicate": 2,
+     "onset_minus_movement_ms": [
+      -352,
+      681,
+      -345,
+      677,
+      292
+     ]
+    },
+    {
+     "file": "7Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      510
+     ]
+    },
+    {
+     "file": "8Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 2,
+     "fp_outside": 2,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -503
+     ]
+    },
+    {
+     "file": "9Asen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -98,
+      -115
+     ]
+    }
+   ],
+   "chance": {
+    "sensitivity": 0.504,
+    "ppv": 0.446
+   },
+   "shifted_reference": {
+    "sensitivity": 0.486,
+    "ppv": 0.347
+   },
+   "synthetic": {
+    "0dB": {
+     "noticed": 0.64,
+     "timed": 0.08,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 573
+    },
+    "3dB": {
+     "noticed": 1.0,
+     "timed": 0.53,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 130
+    },
+    "6dB": {
+     "noticed": 1.0,
+     "timed": 0.99,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 24
+    },
+    "10dB": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 5
+    },
+    "20dB": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 2
+    },
+    "10dB_ramp300ms": {
+     "noticed": 1.0,
+     "timed": 0.32,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 172
+    },
+    "10dB_burst30pct": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.01,
+     "error_ms_median": 5
+    }
+   }
+  },
+  "bonato_tuned": {
+   "params": {
+    "zeta": 9.2,
+    "r0": 3,
+    "hold_ms": 60,
+    "off_ms": 150
+   },
+   "decision_delay_ms": 60,
+   "dev": {
+    "reps": 16,
+    "tp": 14,
+    "fn": 2,
+    "fp": 0,
+    "fp_outside": 0,
+    "fp_duplicate": 0,
+    "sensitivity": 0.875,
+    "ppv": 1.0,
+    "f1": 0.933,
+    "onset_minus_movement_ms": {
+     "median": 182,
+     "p25": 166,
+     "p75": 1184
+    },
+    "timed": 3,
+    "timed_share": 0.188
+   },
+   "test": {
+    "reps": 43,
+    "tp": 42,
+    "fn": 1,
+    "fp": 0,
+    "fp_outside": 0,
+    "fp_duplicate": 0,
+    "sensitivity": 0.977,
+    "ppv": 1.0,
+    "f1": 0.988,
+    "onset_minus_movement_ms": {
+     "median": 590,
+     "p25": 324,
+     "p75": 806
+    },
+    "timed": 5,
+    "timed_share": 0.116
+   },
+   "test_by_group": {
+    "N": {
+     "reps": 23,
+     "tp": 23,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "sensitivity": 1.0,
+     "ppv": 1.0,
+     "f1": 1.0,
+     "onset_minus_movement_ms": {
+      "median": 493,
+      "p25": 283,
+      "p75": 639
+     },
+     "timed": 5,
+     "timed_share": 0.217
+    },
+    "A": {
+     "reps": 20,
+     "tp": 19,
+     "fn": 1,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "sensitivity": 0.95,
+     "ppv": 1.0,
+     "f1": 0.974,
+     "onset_minus_movement_ms": {
+      "median": 724,
+      "p25": 514,
+      "p75": 905
+     },
+     "timed": 0,
+     "timed_share": 0.0
+    }
+   },
+   "test_records": [
+    {
+     "file": "10Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      268,
+      401,
+      460,
+      659
+     ]
+    },
+    {
+     "file": "11Nsen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      607,
+      595
+     ]
+    },
+    {
+     "file": "5Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -99,
+      -33,
+      -65
+     ]
+    },
+    {
+     "file": "6Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      830,
+      867,
+      798,
+      880
+     ]
+    },
+    {
+     "file": "7Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      495,
+      493,
+      492,
+      415
+     ]
+    },
+    {
+     "file": "8Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      617,
+      619,
+      756
+     ]
+    },
+    {
+     "file": "9Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      79,
+      298,
+      114
+     ]
+    },
+    {
+     "file": "10Asen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      583,
+      480,
+      547,
+      586
+     ]
+    },
+    {
+     "file": "11Asen.txt",
+     "tp": 2,
+     "fn": 1,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      158,
+      167
+     ]
+    },
+    {
+     "file": "5Asen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      765,
+      983,
+      923,
+      887
+     ]
+    },
+    {
+     "file": "6Asen.txt",
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      809,
+      987,
+      718,
+      811,
+      724
+     ]
+    },
+    {
+     "file": "7Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      1849
+     ]
+    },
+    {
+     "file": "8Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      1264
+     ]
+    },
+    {
+     "file": "9Asen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      279,
+      183
+     ]
+    }
+   ],
+   "chance": {
+    "sensitivity": 0.475,
+    "ppv": 0.479
+   },
+   "shifted_reference": {
+    "sensitivity": 0.086,
+    "ppv": 0.07
+   },
+   "synthetic": {
+    "0dB": {
+     "noticed": 0.0,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": null
+    },
+    "3dB": {
+     "noticed": 0.0,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": null
+    },
+    "6dB": {
+     "noticed": 0.06,
+     "timed": 0.01,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 522
+    },
+    "10dB": {
+     "noticed": 1.0,
+     "timed": 0.35,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 268
+    },
+    "20dB": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 5
+    },
+    "10dB_ramp300ms": {
+     "noticed": 0.99,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 473
+    },
+    "10dB_burst30pct": {
+     "noticed": 1.0,
+     "timed": 0.35,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 243
+    }
+   }
+  },
+  "bonato_published": {
+   "params": {
+    "zeta": 9.2,
+    "r0": 1,
+    "hold_ms": 30,
+    "off_ms": 150
+   },
+   "decision_delay_ms": 30,
+   "dev": {
+    "reps": 16,
+    "tp": 11,
+    "fn": 5,
+    "fp": 6,
+    "fp_outside": 4,
+    "fp_duplicate": 2,
+    "sensitivity": 0.688,
+    "ppv": 0.647,
+    "f1": 0.667,
+    "onset_minus_movement_ms": {
+     "median": -125,
+     "p25": -148,
+     "p75": -53
+    },
+    "timed": 9,
+    "timed_share": 0.562
+   },
+   "test": {
+    "reps": 43,
+    "tp": 35,
+    "fn": 8,
+    "fp": 10,
+    "fp_outside": 8,
+    "fp_duplicate": 2,
+    "sensitivity": 0.814,
+    "ppv": 0.778,
+    "f1": 0.795,
+    "onset_minus_movement_ms": {
+     "median": -107,
+     "p25": -226,
+     "p75": 127
+    },
+    "timed": 21,
+    "timed_share": 0.488
+   },
+   "test_by_group": {
+    "N": {
+     "reps": 23,
+     "tp": 18,
+     "fn": 5,
+     "fp": 2,
+     "fp_outside": 1,
+     "fp_duplicate": 1,
+     "sensitivity": 0.783,
+     "ppv": 0.9,
+     "f1": 0.837,
+     "onset_minus_movement_ms": {
+      "median": -78,
+      "p25": -126,
+      "p75": 177
+     },
+     "timed": 12,
+     "timed_share": 0.522
+    },
+    "A": {
+     "reps": 20,
+     "tp": 17,
+     "fn": 3,
+     "fp": 8,
+     "fp_outside": 7,
+     "fp_duplicate": 1,
+     "sensitivity": 0.85,
+     "ppv": 0.68,
+     "f1": 0.756,
+     "onset_minus_movement_ms": {
+      "median": -171,
+      "p25": -237,
+      "p75": 69
+     },
+     "timed": 9,
+     "timed_share": 0.45
+    }
+   },
+   "test_records": [
+    {
+     "file": "10Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 1,
+     "fp_outside": 0,
+     "fp_duplicate": 1,
+     "onset_minus_movement_ms": [
+      -162,
+      -463,
+      -76,
+      -125
+     ]
+    },
+    {
+     "file": "11Nsen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      453,
+      361
+     ]
+    },
+    {
+     "file": "5Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -103,
+      -127,
+      -107
+     ]
+    },
+    {
+     "file": "6Nsen.txt",
+     "tp": 3,
+     "fn": 1,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      103,
+      326,
+      -128
+     ]
+    },
+    {
+     "file": "7Nsen.txt",
+     "tp": 2,
+     "fn": 2,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -81,
+      -58
+     ]
+    },
+    {
+     "file": "8Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      59,
+      373,
+      202
+     ]
+    },
+    {
+     "file": "9Nsen.txt",
+     "tp": 1,
+     "fn": 2,
+     "fp": 1,
+     "fp_outside": 1,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -239
+     ]
+    },
+    {
+     "file": "10Asen.txt",
+     "tp": 3,
+     "fn": 1,
+     "fp": 2,
+     "fp_outside": 2,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -231,
+      -237,
+      -230
+     ]
+    },
+    {
+     "file": "11Asen.txt",
+     "tp": 1,
+     "fn": 2,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -392
+     ]
+    },
+    {
+     "file": "5Asen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      151,
+      -39,
+      69,
+      251
+     ]
+    },
+    {
+     "file": "6Asen.txt",
+     "tp": 5,
+     "fn": 0,
+     "fp": 5,
+     "fp_outside": 4,
+     "fp_duplicate": 1,
+     "onset_minus_movement_ms": [
+      -355,
+      477,
+      -348,
+      -223,
+      164
+     ]
+    },
+    {
+     "file": "7Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -171
+     ]
+    },
+    {
+     "file": "8Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 1,
+     "fp_outside": 1,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -410
+     ]
+    },
+    {
+     "file": "9Asen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -117,
+      -113
+     ]
+    }
+   ],
+   "chance": {
+    "sensitivity": 0.473,
+    "ppv": 0.445
+   },
+   "shifted_reference": {
+    "sensitivity": 0.457,
+    "ppv": 0.348
+   },
+   "synthetic": {
+    "0dB": {
+     "noticed": 1.0,
+     "timed": 0.4,
+     "extra_per_trial": 0.02,
+     "error_ms_median": 208
+    },
+    "3dB": {
+     "noticed": 1.0,
+     "timed": 0.86,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 55
+    },
+    "6dB": {
+     "noticed": 0.99,
+     "timed": 0.99,
+     "extra_per_trial": 0.03,
+     "error_ms_median": 7
+    },
+    "10dB": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.03,
+     "error_ms_median": 3
+    },
+    "20dB": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.02,
+     "error_ms_median": 1
+    },
+    "10dB_ramp300ms": {
+     "noticed": 1.0,
+     "timed": 0.63,
+     "extra_per_trial": 0.01,
+     "error_ms_median": 138
+    },
+    "10dB_burst30pct": {
+     "noticed": 0.99,
+     "timed": 0.99,
+     "extra_per_trial": 0.03,
+     "error_ms_median": 3
+    }
+   }
+  },
+  "floor_tuned": {
+   "params": {
+    "frac_on": 0.25,
+    "hold_ms": 100,
+    "off_ms": 300
+   },
+   "decision_delay_ms": 100,
+   "dev": {
+    "reps": 16,
+    "tp": 16,
+    "fn": 0,
+    "fp": 5,
+    "fp_outside": 3,
+    "fp_duplicate": 2,
+    "sensitivity": 1.0,
+    "ppv": 0.762,
+    "f1": 0.865,
+    "onset_minus_movement_ms": {
+     "median": 416,
+     "p25": 26,
+     "p75": 517
+    },
+    "timed": 5,
+    "timed_share": 0.312
+   },
+   "test": {
+    "reps": 43,
+    "tp": 43,
+    "fn": 0,
+    "fp": 10,
+    "fp_outside": 5,
+    "fp_duplicate": 5,
+    "sensitivity": 1.0,
+    "ppv": 0.811,
+    "f1": 0.896,
+    "onset_minus_movement_ms": {
+     "median": 650,
+     "p25": 338,
+     "p75": 864
+    },
+    "timed": 3,
+    "timed_share": 0.07
+   },
+   "test_by_group": {
+    "N": {
+     "reps": 23,
+     "tp": 23,
+     "fn": 0,
+     "fp": 4,
+     "fp_outside": 4,
+     "fp_duplicate": 0,
+     "sensitivity": 1.0,
+     "ppv": 0.852,
+     "f1": 0.92,
+     "onset_minus_movement_ms": {
+      "median": 565,
+      "p25": 352,
+      "p75": 790
+     },
+     "timed": 2,
+     "timed_share": 0.087
+    },
+    "A": {
+     "reps": 20,
+     "tp": 20,
+     "fn": 0,
+     "fp": 6,
+     "fp_outside": 1,
+     "fp_duplicate": 5,
+     "sensitivity": 1.0,
+     "ppv": 0.769,
+     "f1": 0.87,
+     "onset_minus_movement_ms": {
+      "median": 720,
+      "p25": 330,
+      "p75": 1040
+     },
+     "timed": 1,
+     "timed_share": 0.05
+    }
+   },
+   "test_records": [
+    {
+     "file": "10Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 2,
+     "fp_outside": 2,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      303,
+      565,
+      410,
+      345
+     ]
+    },
+    {
+     "file": "11Nsen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      784,
+      793
+     ]
+    },
+    {
+     "file": "5Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      545,
+      700,
+      624
+     ]
+    },
+    {
+     "file": "6Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      474,
+      360,
+      460,
+      162
+     ]
+    },
+    {
+     "file": "7Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      876,
+      1122,
+      787,
+      967
+     ]
+    },
+    {
+     "file": "8Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      704,
+      814,
+      923
+     ]
+    },
+    {
+     "file": "9Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 2,
+     "fp_outside": 2,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -238,
+      -77,
+      -313
+     ]
+    },
+    {
+     "file": "10Asen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      886,
+      650,
+      585,
+      724
+     ]
+    },
+    {
+     "file": "11Asen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      757,
+      852,
+      715
+     ]
+    },
+    {
+     "file": "5Asen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 1,
+     "fp_outside": 1,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      237,
+      325,
+      146,
+      241
+     ]
+    },
+    {
+     "file": "6Asen.txt",
+     "tp": 5,
+     "fn": 0,
+     "fp": 3,
+     "fp_outside": 0,
+     "fp_duplicate": 3,
+     "onset_minus_movement_ms": [
+      1429,
+      1191,
+      1040,
+      1056,
+      1041
+     ]
+    },
+    {
+     "file": "7Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      1801
+     ]
+    },
+    {
+     "file": "8Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 2,
+     "fp_outside": 0,
+     "fp_duplicate": 2,
+     "onset_minus_movement_ms": [
+      -352
+     ]
+    },
+    {
+     "file": "9Asen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      346,
+      331
+     ]
+    }
+   ],
+   "chance": {
+    "sensitivity": 0.544,
+    "ppv": 0.437
+   },
+   "shifted_reference": {
+    "sensitivity": 0.257,
+    "ppv": 0.167
+   },
+   "synthetic": {
+    "0dB": {
+     "noticed": 0.91,
+     "timed": 0.84,
+     "extra_per_trial": 0.15,
+     "error_ms_median": 39
+    },
+    "3dB": {
+     "noticed": 0.95,
+     "timed": 0.95,
+     "extra_per_trial": 0.08,
+     "error_ms_median": 23
+    },
+    "6dB": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 15
+    },
+    "10dB": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 18
+    },
+    "20dB": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 15
+    },
+    "10dB_ramp300ms": {
+     "noticed": 1.0,
+     "timed": 0.4,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 156
+    },
+    "10dB_burst30pct": {
+     "noticed": 0.62,
+     "timed": 0.05,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 457
+    }
+   }
+  },
+  "tkeo_two_level": {
+   "params": {
+    "k_low": 3,
+    "k_high": 20,
+    "lpf": 50.0,
+    "hold_ms": 25,
+    "off_ms": 150
+   },
+   "decision_delay_ms": "at confirmation by the high level",
+   "dev": {
+    "reps": 16,
+    "tp": 14,
+    "fn": 2,
+    "fp": 0,
+    "fp_outside": 0,
+    "fp_duplicate": 0,
+    "sensitivity": 0.875,
+    "ppv": 1.0,
+    "f1": 0.933,
+    "onset_minus_movement_ms": {
+     "median": 178,
+     "p25": -31,
+     "p75": 1039
+    },
+    "timed": 6,
+    "timed_share": 0.375
+   },
+   "test": {
+    "reps": 43,
+    "tp": 43,
+    "fn": 0,
+    "fp": 2,
+    "fp_outside": 1,
+    "fp_duplicate": 1,
+    "sensitivity": 1.0,
+    "ppv": 0.956,
+    "f1": 0.977,
+    "onset_minus_movement_ms": {
+     "median": 430,
+     "p25": 108,
+     "p75": 604
+    },
+    "timed": 10,
+    "timed_share": 0.233
+   },
+   "test_by_group": {
+    "N": {
+     "reps": 23,
+     "tp": 23,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "sensitivity": 1.0,
+     "ppv": 1.0,
+     "f1": 1.0,
+     "onset_minus_movement_ms": {
+      "median": 420,
+      "p25": 192,
+      "p75": 518
+     },
+     "timed": 6,
+     "timed_share": 0.261
+    },
+    "A": {
+     "reps": 20,
+     "tp": 20,
+     "fn": 0,
+     "fp": 2,
+     "fp_outside": 1,
+     "fp_duplicate": 1,
+     "sensitivity": 1.0,
+     "ppv": 0.909,
+     "f1": 0.952,
+     "onset_minus_movement_ms": {
+      "median": 524,
+      "p25": -23,
+      "p75": 683
+     },
+     "timed": 4,
+     "timed_share": 0.2
+    }
+   },
+   "test_records": [
+    {
+     "file": "10Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      244,
+      515,
+      390,
+      430
+     ]
+    },
+    {
+     "file": "11Nsen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      608,
+      599
+     ]
+    },
+    {
+     "file": "5Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -101,
+      66,
+      -66
+     ]
+    },
+    {
+     "file": "6Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      668,
+      589,
+      712,
+      460
+     ]
+    },
+    {
+     "file": "7Nsen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      420,
+      441,
+      293,
+      251
+     ]
+    },
+    {
+     "file": "8Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      447,
+      520,
+      399
+     ]
+    },
+    {
+     "file": "9Nsen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      76,
+      141,
+      59
+     ]
+    },
+    {
+     "file": "10Asen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      239,
+      360,
+      326,
+      502
+     ]
+    },
+    {
+     "file": "11Asen.txt",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -83,
+      -96,
+      -419
+     ]
+    },
+    {
+     "file": "5Asen.txt",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      546,
+      552,
+      698,
+      678
+     ]
+    },
+    {
+     "file": "6Asen.txt",
+     "tp": 5,
+     "fn": 0,
+     "fp": 1,
+     "fp_outside": 0,
+     "fp_duplicate": 1,
+     "onset_minus_movement_ms": [
+      -352,
+      819,
+      659,
+      677,
+      712
+     ]
+    },
+    {
+     "file": "7Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      1947
+     ]
+    },
+    {
+     "file": "8Asen.txt",
+     "tp": 1,
+     "fn": 0,
+     "fp": 1,
+     "fp_outside": 1,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      890
+     ]
+    },
+    {
+     "file": "9Asen.txt",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "fp_outside": 0,
+     "fp_duplicate": 0,
+     "onset_minus_movement_ms": [
+      -98,
+      -3
+     ]
+    }
+   ],
+   "chance": {
+    "sensitivity": 0.495,
+    "ppv": 0.467
+   },
+   "shifted_reference": {
+    "sensitivity": 0.171,
+    "ppv": 0.13
+   },
+   "synthetic": {
+    "0dB": {
+     "noticed": 0.0,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": null
+    },
+    "3dB": {
+     "noticed": 0.0,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": null
+    },
+    "6dB": {
+     "noticed": 0.0,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": null
+    },
+    "10dB": {
+     "noticed": 0.72,
+     "timed": 0.14,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 510
+    },
+    "20dB": {
+     "noticed": 1.0,
+     "timed": 1.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 2
+    },
+    "10dB_ramp300ms": {
+     "noticed": 0.71,
+     "timed": 0.0,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 560
+    },
+    "10dB_burst30pct": {
+     "noticed": 0.71,
+     "timed": 0.17,
+     "extra_per_trial": 0.0,
+     "error_ms_median": 604
+    }
+   }
+  }
+ },
+ "f1_difference_ci95": {
+  "tkeo_tuned - hodges_tuned": [
+   0.011,
+   0.175
+  ],
+  "tkeo_tuned - bonato_tuned": [
+   -0.051,
+   0.027
+  ],
+  "tkeo_tuned - floor_tuned": [
+   0.029,
+   0.129
+  ],
+  "tkeo_tuned - tkeo_published": [
+   0.073,
+   0.268
+  ],
+  "bonato_tuned - hodges_tuned": [
+   0.02,
+   0.196
+  ]
+ },
+ "sign_test": {
+  "tkeo_tuned vs hodges_tuned": [
+   4,
+   0,
+   0.125
+  ],
+  "tkeo_tuned vs bonato_tuned": [
+   1,
+   2,
+   1.0
+  ],
+  "tkeo_tuned vs floor_tuned": [
+   5,
+   0,
+   0.062
+  ],
+  "tkeo_tuned vs tkeo_published": [
+   8,
+   0,
+   0.008
+  ]
+ }
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Модуль датчика</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f4f5f3;--ink:#1c2326;--mute:#6a7479;--line:#d9dcd8;--acc:#29739e;--card:#ffffffcc}
+@media(prefers-color-scheme:dark){:root{--bg:#15191b;--ink:#e8ecee;--mute:#98a2a7;--line:#2d3437;--acc:#58a9d6;--card:#1d2326cc}}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,"Liberation Sans",sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;cursor:grab}canvas:active{cursor:grabbing}
+.panel{position:fixed;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;backdrop-filter:blur(6px)}
+#head{left:16px;top:16px}#head b{font-size:17px}#head div{color:var(--mute);font-size:13px}
+#ctl{left:16px;bottom:16px;display:flex;gap:14px;align-items:center}
+#ctl input{width:220px;accent-color:var(--acc)}
+#ctl button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:7px;padding:5px 10px;cursor:pointer}
+#ctl button.on{border-color:var(--acc);color:var(--acc)}
+#list{right:16px;top:16px;font-size:13px;max-width:300px}
+#list div{display:flex;gap:8px;align-items:center;padding:2px 0}
+#list i{width:11px;height:11px;border-radius:3px;border:1px solid var(--line);flex:none}
+#note{right:16px;bottom:16px;font-size:12px;color:var(--mute);max-width:260px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="panel" id="head"><b>Модуль датчика</b><div>/*SIZE*/</div></div>
+<div class="panel" id="list"></div>
+<div class="panel" id="ctl"><span>Разобрать</span><input id="ex" type="range" min="0" max="1" step="0.01" value="0">
+<button id="spin" class="on">Вращение</button></div>
+<div class="panel" id="note">Плата: KiCad. XIAO: 3D-модель Seeed. Аккумулятор: даташит Jauch.</div>
+<script type="module">
+import * as T from "/*THREE*/";
+const PARTS = /*PARTS*/;
+const cv = document.getElementById("c");
+const r = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true});
+r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 0.95;
+const scene = new T.Scene();
+const cam = new T.PerspectiveCamera(32, 1, 1, 2000);
+scene.add(new T.HemisphereLight(0xffffff, 0xb0b4b6, 1.9));
+const sun = new T.DirectionalLight(0xffffff, 2.4); sun.position.set(60, 120, 80); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -60, right: 60, top: 60, bottom: -60, near: 10, far: 400});
+sun.shadow.bias = -0.0005; scene.add(sun);
+const fill = new T.DirectionalLight(0xdfeaff, 0.7); fill.position.set(-80, 40, -60); scene.add(fill);
+const floor = new T.Mesh(new T.PlaneGeometry(600, 600), new T.ShadowMaterial({opacity: 0.18}));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.02; floor.receiveShadow = true; scene.add(floor);
+
+const root = new T.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);   // CAD z up -> screen y up
+const meshes = [];
+const buf = (s, C) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new C(u.buffer); };
+for (const p of PARTS) {
+  const g = new T.BufferGeometry(); let mat;
+  if (p.vb) {   // the board from KiCad: packed arrays with a colour per vertex
+    const c8 = buf(p.cb, Uint8Array), c = new Float32Array(c8.length), k = new T.Color();
+    for (let i = 0; i < c8.length; i += 3) { k.setRGB(c8[i] / 255, c8[i + 1] / 255, c8[i + 2] / 255, T.SRGBColorSpace); c[i] = k.r; c[i + 1] = k.g; c[i + 2] = k.b; }
+    g.setAttribute("position", new T.BufferAttribute(buf(p.vb, Float32Array), 3)); g.setAttribute("color", new T.BufferAttribute(c, 3)); g.setIndex(new T.BufferAttribute(buf(p.fb, Uint16Array), 1));
+    mat = new T.MeshStandardMaterial({vertexColors: true, flatShading: true, roughness: 0.55, metalness: 0.15});
+  } else {
+    g.setAttribute("position", new T.Float32BufferAttribute(p.v, 3)); g.setIndex(p.t); g.computeVertexNormals();
+    mat = new T.MeshStandardMaterial({color: new T.Color().setRGB(...p.color, T.SRGBColorSpace), roughness: p.metal ? 0.4 : 0.62, metalness: p.metal ? 0.25 : 0.0});
+  }
+  const m = new T.Mesh(g, mat);
+  m.castShadow = m.receiveShadow = true; m.userData = p; root.add(m); meshes.push(m);
+}
+const list = document.getElementById("list");
+for (const p of PARTS) if (p.label) {
+  const d = document.createElement("div"), c = p.color.map(x => Math.round(x * 255));
+  d.innerHTML = `<i style="background:rgb(${c})"></i>${p.label}`; list.append(d);
+}
+let az = -0.9, el = 0.5, dist = 150, ex = 0, spin = true, drag = null;
+const q = new URLSearchParams(location.search);
+if (q.has("ex")) { ex = +q.get("ex"); document.getElementById("ex").value = ex; }
+if (q.has("az")) az = +q.get("az"); if (q.has("el")) el = +q.get("el");
+if (q.has("still")) { spin = false; document.getElementById("spin").classList.remove("on"); }
+document.getElementById("ex").oninput = e => ex = +e.target.value;
+document.getElementById("spin").onclick = e => { spin = !spin; e.target.classList.toggle("on", spin); };
+cv.onpointerdown = e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); spin = false; document.getElementById("spin").classList.remove("on"); };
+cv.onpointermove = e => { if (!drag) return; az -= (e.clientX - drag[0]) * 0.008; el = Math.max(-1.4, Math.min(1.4, el + (e.clientY - drag[1]) * 0.008)); drag = [e.clientX, e.clientY]; };
+cv.onpointerup = () => drag = null;
+cv.onwheel = e => { e.preventDefault(); dist = Math.max(60, Math.min(400, dist * (1 + e.deltaY * 0.001))); };
+function frame() {
+  const w = innerWidth, h = innerHeight;
+  if (cv.width !== Math.floor(w * r.getPixelRatio()) || cv.height !== Math.floor(h * r.getPixelRatio())) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  if (spin) az += 0.004;
+  for (const m of meshes) m.position.z = m.userData.lift * ex;
+  const cy = 6 + 6 * ex;
+  cam.position.set(dist * Math.cos(el) * Math.sin(az), cy + dist * Math.sin(el), dist * Math.cos(el) * Math.cos(az));
+  cam.lookAt(0, cy, 0); r.render(scene, cam); requestAnimationFrame(frame);
+}
+frame();
+if (q.has("clean")) document.querySelectorAll(".panel").forEach(e => e.style.display = "none");   // for the demo video
+if (q.has("snap")) { const im = new Image(); im.src = cv.toDataURL(); im.style = "position:fixed;inset:0;width:100%;height:100%"; cv.after(im); }   // for headless screenshots
+</script></body></html>

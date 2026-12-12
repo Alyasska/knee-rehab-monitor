@@ -1,0 +1,16 @@
+numpy
+scipy
+matplotlib
+scikit-learn
+torch            # only for the CNN in monitor/ml.py
+libarchive-c     # only to unpack the UCI archive
+# odrive         # only with the real motor
+build123d        # enclosure model, cad/module.py
+trimesh          # reading the KiCad and CAD exports, sim/anatomy/build.py
+fast-simplification
+shapely
+mapbox-earcut
+rtree
+networkx
+pillow           # demo video, video/make_video.py
+imageio-ffmpeg

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Clinician screen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: two columns. Left: pelvis and both legs, the exercised leg in colour, the rest muted. Right, top to bottom:
+   one row of numbers, one chart, one table. Navy ink, teal = knee angle, red-orange = muscle, green/amber/red = verdict only. */
+:root{
+  --page:#f1f3f5; --bg:#ffffff; --panel:#f2f5f7; --ink:#0f2a3d; --mute:#566b7b; --hair:#d6e0e5; --grid:#dbe4e8;
+  --ang:#0b7a72; --emg:#c2452d; --emg-t:#f3d3ca; --good:#15764a; --warn:#8f5407; --bad:#b3302a; --band:#d5ecdf;
+  --body:"Golos Text",system-ui,"Liberation Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--page);color:var(--ink);font-family:var(--body);color-scheme:light}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+#fit{width:1280px;height:800px;transform-origin:top center;flex:none}
+#tablet{width:1280px;height:800px;background:var(--bg);border-radius:26px;box-shadow:0 0 0 1px #cfd8dd,0 0 0 9px #fafbfc,0 0 0 10px #cfd8dd,0 14px 40px #0f2a3d1f;overflow:hidden;display:flex;flex-direction:column;font-size:15px;line-height:1.35}
+.num{font-variant-numeric:tabular-nums}
+.cap{font-size:13px;color:var(--mute);white-space:nowrap}
+
+#top{display:flex;align-items:center;gap:14px;height:56px;padding:0 28px;flex:none}
+#top b{font-weight:600;font-size:16px}#top .dot{color:var(--mute)}
+#phase{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:500}
+#phase i{width:9px;height:9px;border-radius:50%;background:var(--ang)}#phase.rec i{background:var(--bad)}#phase.end i{background:var(--mute);border-radius:2px}
+#clock{font-weight:500;min-width:40px;text-align:right}
+#top .bat{color:var(--mute);font-size:13.5px}
+
+#body{flex:1;display:grid;grid-template-columns:420px 1fr;gap:30px;padding:0 30px 24px 16px;min-height:0}
+#view{position:relative;background:var(--panel);border-radius:22px;overflow:hidden}
+#view canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#main{display:flex;flex-direction:column;min-width:0;min-height:0}
+#kpi{flex:none;height:112px;display:grid;grid-template-columns:1.15fr 1fr 1fr .8fr;padding-top:4px}
+#kpi>div{padding:0 22px;border-left:1px solid var(--hair);height:92px}
+#kpi>div:first-child{padding-left:0;border-left:0}
+#kpi>div:last-child{padding-right:0}
+#kpi .v{font-size:42px;font-weight:500;letter-spacing:-.03em;line-height:1.12;white-space:nowrap}
+#kpi .v span{color:var(--mute);font-weight:400;font-size:26px;letter-spacing:0}
+.lab{font-size:20px;font-weight:600;line-height:1.3;white-space:nowrap}
+#lang{display:flex;margin-left:6px;border:1px solid var(--hair);border-radius:16px;overflow:hidden}
+#lang button{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--mute);height:32px;min-width:44px;padding:0 10px;cursor:pointer}
+#lang button.on{background:var(--ink);color:#fff}
+#lang button:focus-visible{outline:2px solid var(--ang);outline-offset:-2px}
+.bar{height:6px;border-radius:3px;background:var(--grid);position:relative;margin-top:9px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.bar b{position:absolute;top:0;bottom:0;background:var(--band);border-radius:3px}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);border-radius:1px}
+#chart{flex:none;height:400px;display:flex;flex-direction:column}
+#chart .hd{display:flex;gap:18px;align-items:center;font-size:13px;color:var(--mute);padding-bottom:6px}
+#chart .hd>b{color:var(--ink);font-weight:600;font-size:15px;margin-right:auto}
+#chart .hd span b{color:var(--ink);font-weight:600;display:inline-block;min-width:44px;text-align:right}
+#chart .hd i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+#chart .hd i.sq{height:10px;border-radius:2px}
+#chart canvas{flex:1;width:100%;min-height:0;display:block}
+#tw{flex:none;height:136px;margin-top:14px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scroll-snap-type:y proximity;scrollbar-width:thin;scrollbar-color:var(--grid) transparent}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+thead th{position:sticky;top:0;background:var(--bg);z-index:1;height:24px;box-shadow:0 1px 0 var(--hair)}
+tbody tr{scroll-snap-align:end}
+th{font-size:12.5px;color:var(--mute);font-weight:400;text-align:left;padding:0 0 7px}
+td{padding:0;height:37px;border-bottom:1px solid var(--hair);font-size:15px;white-space:nowrap}
+th:nth-child(1){width:56px}th:nth-child(5){width:196px}
+.amp{padding-right:28px;display:flex;align-items:center;gap:12px}.amp span{width:38px}
+.amp div{height:6px;border-radius:3px;background:var(--grid);flex:1;max-width:150px;position:relative}.amp div i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ang)}
+.tag{display:inline-flex;align-items:center;gap:7px;font-weight:500;white-space:nowrap}
+.tag svg{width:16px;height:16px;padding:3px;border-radius:50%;color:#fff}
+.tag.good svg{background:var(--good)}.tag.warn svg{background:var(--warn)}.tag.bad svg{background:var(--bad)}
+.empty{color:var(--mute)}
+#foot{display:flex;align-items:center;gap:12px;margin-top:auto;height:52px;flex:none}
+#foot .cap{white-space:normal;margin-right:auto;max-width:470px}
+.btn{font:inherit;font-weight:600;height:44px;padding:0 24px;border-radius:22px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,.demo button:focus-visible{outline:3px solid var(--ang);outline-offset:2px}
+
+.demo{display:flex;gap:10px;align-items:center;width:min(1280px,96vw);font-size:13px;color:#33424b;flex:none}
+.demo button,.demo select{font:inherit;color:inherit;background:#fff;border:1px solid #b3bfc6;border-radius:8px;padding:5px 11px;cursor:pointer}
+.demo input{flex:1;accent-color:#18222a;min-width:120px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-no" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div id="fit"><div id="tablet">
+ <div id="top"><b data-i="patient"></b><span class="dot">·</span><span data-i="exercise"></span>
+  <div id="phase"><i></i><span></span></div><span class="dot">·</span><div id="clock" class="num">0:00</div>
+  <div id="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="kk">KZ</button></div></div>
+ <div id="body">
+  <div id="view"><canvas id="gl"></canvas></div>
+  <div id="main">
+   <div id="kpi">
+    <div><div class="lab" data-i="ext"></div><div class="v num" id="k1"></div><div class="bar"><b id="b1z"></b><u id="b1"></u></div></div>
+    <div><div class="lab">VM</div><div class="v num" id="k2"></div><div class="bar"><i id="b2"></i><u style="left:50%"></u></div></div>
+    <div><div class="lab">RF</div><div class="v num" id="k3"></div><div class="bar"><i id="b3"></i><u style="left:50%"></u></div></div>
+    <div><div class="lab" data-i="reps"></div><div class="v num" id="k4"></div></div>
+   </div>
+   <div id="chart"><div class="hd"><b data-i="session"></b><span><i style="background:var(--ang)"></i><span data-i="extl"></span></span><span><i class="sq" style="background:var(--band)"></i><span data-i="target"></span></span><span><i class="sq" style="background:var(--emg)"></i>VM</span><span><i style="background:var(--ink)"></i>RF</span></div>
+    <canvas id="cA"></canvas></div>
+   <div id="tw" tabindex="0"><table><thead><tr><th>№</th><th data-i="range"></th><th data-i="pvm"></th><th data-i="prf"></th><th data-i="result"></th></tr></thead><tbody id="rows"></tbody></table></div>
+   <div id="foot"><span id="params" style="font-size:15px;font-weight:500;margin-right:auto"></span><button class="btn ghost" id="pdf" data-i="pdf"></button><button class="btn" id="end" data-i="finish"></button></div>
+  </div>
+ </div>
+</div></div>
+
+<div class="demo"><button id="play"></button><input type="range" id="pos" min="0" value="0" aria-label="Time">
+ <span class="num" id="time"></span><select id="speed" aria-label="Speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
+ <span id="demo"></span></div>
+
+<script type="module">
+import * as T from "/*THREE*/";
+const D=/*DATA*/null, LEG=/*LEG*/null, F=D.frames, R=D.report, L=R.repetition_list, $=id=>document.getElementById(id);
+const ROM=R.calibration_rom_deg, TT=F[F.length-1].t, DT=F[1].t-F[0].t, REST=Math.max(90,ROM), CAL=R.calibration_s;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const q=new URLSearchParams(location.search);
+let i=0, playing=false, last=performance.now(), acc=0;
+$("pos").max=F.length-1;
+/* three interface languages; English by default, ?lang=ru or ?lang=kk in the address, or the buttons in the top line */
+const TXT={
+ en:{patient:"Patient No. 14",exercise:"Seated knee extension, right leg",ext:"Extension",reps:"Reps",session:"Session",extl:"extension",target:"target",range:"Range",pvm:"Peak VM",prf:"Peak RF",result:"Result",
+     pdf:"PDF report",finish:"Finish",nopdf:"Not in the demo",cal:"Calibration",rec:"Recording",done:"Session finished",calc:"calibration",sec:"s",ok:"counted",novm:"VM not active",short:"short range",
+     warn:(a,b)=>`VM not detected in ${a} of ${b} reps. Check the electrodes.`,play:"Play",pause:"Pause",again:"Restart",
+     demo:n=>`Demo: open recording ${n}, not a patient. Figure: MakeHuman, CC0. Muscles: BodyParts3D © DBCLS, CC BY-SA 2.1 JP.`},
+ ru:{patient:"Пациент № 14",exercise:"Разгибание колена сидя, правая нога",ext:"Разгибание",reps:"Повторы",session:"Ход сеанса",extl:"разгибание",target:"цель",range:"Амплитуда",pvm:"Пик VM",prf:"Пик RF",result:"Итог",
+     pdf:"Отчёт PDF",finish:"Завершить",nopdf:"В демо недоступно",cal:"Калибровка",rec:"Запись",done:"Сеанс завершён",calc:"калибровка",sec:"с",ok:"засчитан",novm:"VM не активна",short:"неполная амплитуда",
+     warn:(a,b)=>`VM не определяется в ${a} из ${b} повторов. Проверьте электроды.`,play:"Пуск",pause:"Пауза",again:"Сначала",
+     demo:n=>`Демо: открытая запись ${n}, не пациент. Фигура: MakeHuman, CC0. Мышцы: BodyParts3D © DBCLS, CC BY-SA 2.1 JP.`},
+ kk:{patient:"Науқас № 14",exercise:"Отырып тізені жазу, оң аяқ",ext:"Жазылу",reps:"Қайталау",session:"Сеанс барысы",extl:"жазылу",target:"мақсат",range:"Амплитуда",pvm:"VM шыңы",prf:"RF шыңы",result:"Нәтиже",
+     pdf:"PDF есеп",finish:"Аяқтау",nopdf:"Демода қолжетімсіз",cal:"Калибрлеу",rec:"Жазу жүріп жатыр",done:"Сеанс аяқталды",calc:"калибрлеу",sec:"с",ok:"есептелді",novm:"VM белсенді емес",short:"амплитуда толық емес",
+     warn:(a,b)=>`VM анықталмады: ${b} қайталаудың ${a}-і. Электродтарды тексеріңіз.`,play:"Бастау",pause:"Кідірту",again:"Басынан",
+     demo:n=>`Демо: ашық жазба ${n}, науқас емес. Фигура: MakeHuman, CC0. Бұлшықеттер: BodyParts3D © DBCLS, CC BY-SA 2.1 JP.`}};
+let lang=TXT[q.get("lang")]?q.get("lang"):"en", TR=TXT[lang], playState="play";
+function setLang(l){ lang=l; TR=TXT[l]; document.documentElement.lang=l; document.title=TR.patient;
+  for(const e of document.querySelectorAll("[data-i]")) e.textContent=TR[e.dataset.i];
+  for(const b of $("lang").children) b.className=b.dataset.l===l?"on":"";
+  $("demo").textContent=TR.demo(D.name); $("play").textContent=TR[playState] }
+const setPlay=k=>{ playState=k; $("play").textContent=TR[k] };
+for(const b of $("lang").children) b.onclick=()=>{ setLang(b.dataset.l); show() };
+for(const r of L){ r.peak=0; r.peakrf=0; r.hold=0; for(const f of F) if(f.t>=r.t_start&&f.t<=r.t_end){ r.peak=Math.max(r.peak,f.effort||0); r.peakrf=Math.max(r.peakrf,f.effort_rf||0); if(f.ext>=0.8*ROM) r.hold+=DT } }
+const kind=r=>r.full?"good":(!r.muscle?"bad":"warn"), sign=r=>r.full?"ok":(!r.muscle?"no":"up");
+const word=r=>r.full?TR.ok:(!r.muscle?TR.novm:TR.short);
+
+/* ---------- anatomy ---------- */
+const cv=$("gl"), rd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});
+rd.setPixelRatio(Math.min(devicePixelRatio,2)); rd.toneMapping=T.ACESFilmicToneMapping; rd.toneMappingExposure=1.0;
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(30,1,10,5000);
+scene.add(new T.HemisphereLight(0xffffff,0x9aa7ae,1.7));
+const sun=new T.DirectionalLight(0xffffff,2.2); sun.position.set(-500,700,600); scene.add(sun);
+const rim=new T.DirectionalLight(0xdfeaff,0.8); rim.position.set(400,200,-500); scene.add(rim);
+const root=new T.Group(); root.rotation.x=-Math.PI/2; scene.add(root);            // data z-up -> screen y-up
+const leg=new T.Group(); leg.rotation.x=-Math.PI/2; root.add(leg);                 // seated: thigh horizontal
+const thigh=new T.Group(), shank=new T.Group(); leg.add(thigh); leg.add(shank);
+/* the rest of the lower body, muted: pelvis upright on the seated hip, left leg as bones resting at 90 degrees */
+const H=LEG.hip, torso=new T.Group(); torso.position.set(0,H[2]-H[1],-H[1]-H[2]); root.add(torso);
+const left=new T.Group(); left.scale.x=-1; left.position.x=2*LEG.midline_x; root.add(left);
+const legL=new T.Group(); legL.rotation.x=-Math.PI/2; left.add(legL); const shankL=new T.Group(); shankL.rotation.x=Math.PI/2; legL.add(shankL);
+const skinMat=new T.MeshStandardMaterial({color:0xdcc6b8,roughness:.85,transparent:true,opacity:0.86,side:T.FrontSide});
+const strapMat=new T.MeshStandardMaterial({color:0x24323b,roughness:.85,side:T.DoubleSide,transparent:true});
+const cloth=new T.MeshStandardMaterial({color:0xa9b6bf,roughness:.95,side:T.DoubleSide});
+const skinL=new T.MeshStandardMaterial({color:0xdcc9bd,roughness:.85,side:T.DoubleSide});
+const boneMute=new T.MeshStandardMaterial({color:0xc4d0d6,roughness:.9,transparent:true,opacity:0.75});
+const buf=(s,C)=>{const b=atob(s),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);return new C(u.buffer)};
+const COL={bone:0xe8e1cf,muscle:0xcbbab4,vm:0xc3aaa2,rf:0xc3aaa2};
+let target=null, rfm=null, fig=null; const hit=[], tints=[], bends=[], pivots=[];
+for(const p of LEG.parts){
+  const g=new T.BufferGeometry(); g.setAttribute("position",new T.BufferAttribute(buf(p.v,Float32Array),3)); g.setIndex(new T.BufferAttribute(buf(p.f,Uint16Array),1)); g.computeVertexNormals();
+  if(p.kind==="figure"){ /* one body: grey, with the exercised leg in skin tone. Its knee is bent here, per vertex, by the measured angle */
+    const lw=buf(p.leg,Float32Array), n=lw.length, col=new Float32Array(n*3), a=new T.Color(0xa9b6bf), b=new T.Color(0xdcc6b8), c=new T.Color();
+    for(let k=0;k<n;k++){ const w=Math.min(1,Math.max(0,(lw[k]-0.35)/0.3)); c.copy(a).lerp(b,w*w*(3-2*w)); col.set([c.r,c.g,c.b],k*3) }
+    g.setAttribute("color",new T.BufferAttribute(col,3));
+    fig={geo:g,rest:g.attributes.position.array.slice(),w:buf(p.shank,Float32Array),base:col.slice(),vm:buf(p.vm,Float32Array),rf:buf(p.rf,Float32Array)};
+    fig.tint=[]; for(let k=0;k<n;k++) if(fig.vm[k]>0||fig.rf[k]>0) fig.tint.push(k); tints.push(fig); bends.push({geo:g,rest:fig.rest,w:fig.w,K:LEG.figure_knee});
+    torso.add(new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.85}))); continue }
+  if(p.kind==="cloth"){ (p.group==="thigh"?legL:shankL).add(new T.Mesh(g,cloth)); continue }   /* other leg: same shape mirrored, same neutral grey as the trunk */
+  if(p.kind==="skin"||p.kind==="strap"){ const m=new T.Mesh(g,p.kind==="skin"?skinMat:strapMat); m.renderOrder=p.kind==="skin"?1:6; (p.group==="thigh"?thigh:shank).add(m); continue }
+  if(p.group==="torso") continue;   /* the pelvis bone is inside the grey figure */
+  const m=new T.Mesh(g,new T.MeshStandardMaterial({color:COL[p.kind],roughness:p.kind==="bone"?0.55:0.7,metalness:0}));
+  (p.group==="thigh"?thigh:shank).add(m); if(p.kind==="vm") target=m; if(p.kind==="rf") rfm=m; m.userData=p; hit.push(m);
+  m.visible=false;   /* atlas bones and muscles sit inside the skin; the two measured muscles show as a glow while they work */
+
+}
+{
+  /* treatment couch, sized in sim/figure/pose.py: cushion top under the thighs, side edges under the fingers */
+  const S=LEG.seat, W=2*S.half, D=S.back-S.front, PAD=70, couch=new T.Group(); couch.position.set(S.x,(S.front+S.back)/2,S.top); torso.add(couch);
+  const r=28, sh=new T.Shape(); sh.moveTo(-W/2+r,-D/2); sh.lineTo(W/2-r,-D/2); sh.quadraticCurveTo(W/2,-D/2,W/2,-D/2+r); sh.lineTo(W/2,D/2-r); sh.quadraticCurveTo(W/2,D/2,W/2-r,D/2);
+  sh.lineTo(-W/2+r,D/2); sh.quadraticCurveTo(-W/2,D/2,-W/2,D/2-r); sh.lineTo(-W/2,-D/2+r); sh.quadraticCurveTo(-W/2,-D/2,-W/2+r,-D/2);
+  const pad=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:PAD-16,bevelEnabled:true,bevelThickness:8,bevelSize:8,bevelSegments:4,curveSegments:8}),new T.MeshStandardMaterial({color:0x8fa9b5,roughness:.8}));
+  pad.position.z=-PAD+8; couch.add(pad);
+  const steel=new T.MeshStandardMaterial({color:0xc9d1d6,roughness:.35,metalness:.6}), LEGH=S.height-PAD;
+  const bar=(len,x,y,z,ax)=>{const m=new T.Mesh(new T.CylinderGeometry(13,13,len,16),steel); if(ax==="z") m.rotation.x=Math.PI/2; if(ax==="x") m.rotation.z=Math.PI/2; m.position.set(x,y,z); couch.add(m)};
+  const base=new T.Mesh(new T.BoxGeometry(W-50,D-50,14),steel); base.position.z=-PAD-7; couch.add(base);
+  for(const sx of [-1,1]){ for(const sy of [-1,1]) bar(LEGH,sx*(W/2-45),sy*(D/2-45),-PAD-LEGH/2,"z"); bar(D-90,sx*(W/2-45),0,-PAD-LEGH*0.72,"y") }
+  bar(W-90,0,D/2-45,-PAD-LEGH*0.72,"x") }
+/* what the patient wears: two modules on their straps, five electrodes, the leads. Positions come from sim/anatomy/build.py */
+const onTop=o=>o.traverse(m=>{ if(m.isMesh){ m.material.transparent=true; m.renderOrder=6 } });   /* worn parts are drawn after the muscle glow */
+const V=a=>new T.Vector3(a[0],a[1],a[2]), G=n=>n==="thigh"?thigh:shank, UP=new T.Vector3(0,0,1);
+/* the module as designed: printed base and lid from cad/module.py, with the routed carrier board from KiCad inside.
+   The lid is opaque and blue, as in cad/out/module_viewer.html; the board is under it */
+const pcbOf=PCB=>PCB&&(()=>{ const q=buf(PCB.v,Int16Array), v=new Float32Array(q.length); for(let k=0;k<q.length;k++) v[k]=q[k]*PCB.q;
+  const c8=buf(PCB.c,Uint8Array), c=new Float32Array(c8.length), tmp=new T.Color(); for(let k=0;k<c8.length;k+=3){ tmp.setRGB(c8[k]/255,c8[k+1]/255,c8[k+2]/255,T.SRGBColorSpace); c[k]=tmp.r; c[k+1]=tmp.g; c[k+2]=tmp.b }
+  const g=new T.BufferGeometry(); g.setAttribute("position",new T.BufferAttribute(v,3)); g.setAttribute("color",new T.BufferAttribute(c,3)); g.setIndex(new T.BufferAttribute(buf(PCB.f,Uint16Array),1)); return g })();
+const pcbGeos={thigh:pcbOf(LEG.rig.pcb),shank:pcbOf(LEG.rig.pcb_shank||LEG.rig.pcb)};   /* thigh: with the EMG front end; shank: XIAO only */
+for(const m of LEG.rig.modules){ const n=V(m.n), tan=new T.Vector3().crossVectors(UP,n).normalize(), g=new T.Group();
+  const CS=(m.group==="shank"&&LEG.rig.case_shank)||LEG.rig.case, part=k=>{ const q=new T.BufferGeometry(); q.setAttribute("position",new T.BufferAttribute(buf(CS[k].v,Float32Array),3)); q.setIndex(new T.BufferAttribute(buf(CS[k].f,Uint16Array),1)); q.computeVertexNormals(); return q };
+  const base=new T.Mesh(part("base"),new T.MeshStandardMaterial({color:0xeef0f0,roughness:.55,transparent:true})); base.renderOrder=6; g.add(base);
+  const pcbGeo=pcbGeos[m.group]; if(pcbGeo){ const b=new T.Mesh(pcbGeo,new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.55,metalness:.15,transparent:true})); b.position.z=CS.z_pcb; b.rotation.z=Math.PI; b.renderOrder=6; g.add(b) }
+  const lid=new T.Mesh(part("lid"),new T.MeshStandardMaterial({color:new T.Color().setRGB(.16,.45,.62,T.SRGBColorSpace),roughness:.55,transparent:true})); lid.renderOrder=6; g.add(lid);
+  g.setRotationFromMatrix(new T.Matrix4().makeBasis(tan,UP,n)); g.position.copy(V(m.p)).addScaledVector(n,0.5); G(m.group).add(g) }
+for(const e of LEG.rig.electrodes){ const n=V(e.n), g=new T.Group();
+  const pad=new T.Mesh(new T.CylinderGeometry(9,9,1.4,28),new T.MeshStandardMaterial({color:0x1d2a31,roughness:.6})); pad.rotation.x=Math.PI/2; g.add(pad);
+  const stud=new T.Mesh(new T.CylinderGeometry(4.4,4.4,3,20),new T.MeshStandardMaterial({color:0xc9d1d6,roughness:.3,metalness:.7})); stud.rotation.x=Math.PI/2; stud.position.z=2.5; g.add(stud);
+  g.quaternion.setFromUnitVectors(UP,n); g.position.copy(V(e.p)).addScaledVector(n,0.8); const pv=new T.Group(); pv.userData.w=e.w||0; pv.add(g); pivots.push(pv); G(e.group).add(pv) }
+const leadMat=new T.MeshStandardMaterial({color:0x33424b,roughness:.7,transparent:true});
+for(const l of LEG.rig.leads) G(l.group).add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(l.pts.map(V)),40,1.2,8),leadMat)).renderOrder=6;
+let az=-0.6, el=0.6, dist=1700, drag=null; const look=new T.Vector3(-20,-70,-40);
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;az-=(e.clientX-drag[0])*0.008;el=Math.max(-1.2,Math.min(1.3,el+(e.clientY-drag[1])*0.008));drag=[e.clientX,e.clientY];render3d()};
+cv.onpointerup=()=>drag=null; cv.onwheel=e=>{e.preventDefault();dist=Math.max(800,Math.min(4200,dist*(1+e.deltaY*0.001)));render3d()};
+const cRest=new T.Color(0xc3aaa2), cHot=new T.Color(0xf04a1e), tmp=new T.Color();
+/* a measured muscle lights up while it works: neutral at rest, colour and glow grow with its EMG level */
+const level=e=>Math.min(1,Math.max(0,(e-15)/110)), HOT=new T.Color(0xf2501e);
+function render3d(){
+  const f=F[i], r=cv.getBoundingClientRect(), k=rd.getPixelRatio();
+  if(cv.width!==Math.floor(r.width*k)||cv.height!==Math.floor(r.height*k)){rd.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
+  const flex=Math.max(0,REST-f.ext)*Math.PI/180; shank.rotation.x=flex;
+  if(bends.flex!==flex){ bends.flex=flex; for(const pv of pivots) pv.rotation.x=flex*pv.userData.w;
+    for(const o of bends){ const P=o.geo.attributes.position.array, R=o.rest, K=o.K;
+      for(let k=0;k<o.w.length;k++){ const w=o.w[k]; if(!w) continue; const a=flex*w, c=Math.cos(a), s=Math.sin(a), y=R[k*3+1]-K[1], z=R[k*3+2]-K[2];
+        P[k*3+1]=K[1]+y*c-z*s; P[k*3+2]=K[2]+y*s+z*c }
+      o.geo.attributes.position.needsUpdate=true; o.geo.computeVertexNormals() } }
+  const cal=f.state==="calibration", av=cal?0:level(f.effort||0), ar=cal?0:level(f.effort_rf||0);
+  for(const o of tints) if(o.av!==av||o.ar!==ar){ o.av=av; o.ar=ar; const C=o.geo.attributes.color.array, B=o.base;
+    for(const k of o.tint){ const w=Math.min(1,o.vm[k]*av+o.rf[k]*ar)*0.85; C[k*3]=B[k*3]+(HOT.r-B[k*3])*w; C[k*3+1]=B[k*3+1]+(HOT.g-B[k*3+1])*w; C[k*3+2]=B[k*3+2]+(HOT.b-B[k*3+2])*w }
+    o.geo.attributes.color.needsUpdate=true }
+  cam.position.set(look.x+dist*Math.cos(el)*Math.sin(az),look.y+dist*Math.sin(el),look.z+dist*Math.cos(el)*Math.cos(az)); cam.lookAt(look); cam.updateMatrixWorld(); scene.updateMatrixWorld(true); rd.render(scene,cam);
+}
+
+/* ---------- one chart: knee extension on top, muscle activation as a lane under it, same time axis ---------- */
+const maxA=Math.max(ROM*1.1,...F.map(f=>f.ext));
+/* muscle chart in absolute units: envelope in microvolts, smoothed over 0.25 s for display; the axis is set once,
+   from the calibration contraction (0 to twice its level), and does not rescale during the session */
+const EC=D.emg_cal, uv=(e,c)=>e===null||e===undefined?null:Math.max(0,(e/100*c.span+c.base)*1000);
+const smooth=a=>{const n=Math.max(1,Math.round(0.125/DT)); return a.map((v,j)=>{ if(v===null) return null; let s=0,c=0; for(let k=Math.max(0,j-n);k<=Math.min(a.length-1,j+n);k++) if(a[k]!==null){s+=a[k];c++} return s/c })};
+const EV=smooth(F.map(f=>uv(f.effort,EC.vm))), ER=smooth(F.map(f=>uv(f.effort_rf,EC.rf)));
+const calV=(EC.vm.base+EC.vm.span)*1000, calR=(EC.rf.base+EC.rf.span)*1000, nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(v))); for(const m of [1,2,2.5,5,10]) if(m*p>=v) return m*p}, maxE=nice(2*Math.max(calV,calR));
+function chart(){
+  const cvs=$("cA"), r=cvs.getBoundingClientRect(), k=Math.max(2,(devicePixelRatio||1)*(r.width/cvs.offsetWidth||1)); cvs.width=Math.round(cvs.offsetWidth*k); cvs.height=Math.round(cvs.offsetHeight*k);
+  const g=cvs.getContext("2d"); g.scale(cvs.width/cvs.offsetWidth,cvs.height/cvs.offsetHeight);
+  const W=cvs.offsetWidth,Ht=cvs.offsetHeight,L0=46,B=22,lane=Math.round(Ht*0.3),gap=16,ph=Ht-B-lane-gap-8,Tp=8,pw=W-L0-6,ly=Tp+ph+gap;
+  const x=t=>L0+t/TT*pw, y=v=>Tp+ph-Math.max(0,Math.min(v,maxA))/maxA*ph, ye=v=>ly+lane-Math.max(0,Math.min(v,maxE))/maxE*lane, fnt="12px "+css("--body");
+  g.font=fnt; g.textBaseline="middle"; g.lineJoin="round";
+  g.fillStyle=css("--band"); g.fillRect(x(CAL),y(ROM),x(TT)-x(CAL),y(0.8*ROM)-y(ROM));
+  g.strokeStyle=css("--grid"); g.lineWidth=1; g.fillStyle=css("--mute"); g.textAlign="right";
+  for(const v of [0,30,60,90].filter(v=>v<=maxA)){g.beginPath(); g.moveTo(L0,y(v)+.5); g.lineTo(W-6,y(v)+.5); g.stroke(); g.fillText(v+"°",L0-8,y(v))}
+  g.beginPath(); g.moveTo(L0,ly+lane+.5); g.lineTo(W-6,ly+lane+.5); g.stroke();
+  for(const v of [maxE/2,maxE]){ g.beginPath(); g.moveTo(L0,ye(v)+.5); g.lineTo(W-6,ye(v)+.5); g.stroke(); g.fillText(Math.round(v),L0-8,ye(v)+(v===maxE?5:0)) }
+  g.fillText("0",L0-8,ye(0)-2); g.save(); g.translate(11,ly+lane/2); g.rotate(-Math.PI/2); g.textAlign="center"; g.fillText("µV",0,0); g.restore(); g.textAlign="right";
+  g.textAlign="center"; g.textBaseline="top"; for(let t=0;t<=TT;t+=TT>40?10:2) g.fillText(t+" "+TR.sec,x(t),Ht-B+6);
+  g.fillStyle=css("--panel"); g.fillRect(L0,Tp,x(CAL)-L0,ph); g.fillRect(L0,ly,x(CAL)-L0,lane);
+  if(x(CAL)-L0>80){g.fillStyle=css("--mute"); g.textBaseline="middle"; g.fillText(TR.calc,(L0+x(CAL))/2,ly+lane/2)}
+  /* muscle lane: envelope as an area, solid where the detector says "active", pale where it does not */
+  for(const on of [false,true]){ g.fillStyle=on?css("--emg"):css("--emg-t"); g.beginPath(); let open=false;
+    for(let j=0;j<=i;j++){ const f=F[j], ok=f.effort!==null&&f.effort!==undefined&&(on?f.active:true);
+      if(ok&&!open){g.moveTo(x(f.t),ye(0)); open=true} if(ok) g.lineTo(x(f.t),ye(EV[j]));
+      if(open&&(!ok||j===i)){ g.lineTo(x(F[ok?j:j-1].t),ye(0)); g.closePath(); open=false } } g.fill() }
+  g.strokeStyle=css("--ink"); g.lineWidth=1.6; g.lineCap="round"; g.beginPath(); { let st=false; for(let j=0;j<=i;j++){ const v=ER[j]; if(v===null) continue; st?g.lineTo(x(F[j].t),ye(v)):g.moveTo(x(F[j].t),ye(v)); st=true } } g.stroke();
+  /* repetitions: number on top, verdict colour under the angle curve */
+  for(const [n,rp] of L.entries()){ if(rp.t_start>F[i].t) break; const done=rp.t_end<=F[i].t||i>=F.length-1, xa=x(rp.t_start), xb=x(Math.min(rp.t_end,F[i].t));
+    g.fillStyle=done?css("--"+kind(rp)):css("--mute"); g.fillRect(xa,Tp+ph+3,Math.max(2,xb-xa),3);
+    g.textAlign="center"; g.textBaseline="top"; g.font="600 12px "+css("--body"); g.fillText(n+1,(xa+x(rp.t_end))/2,Tp+ph+9); g.font=fnt }
+  g.strokeStyle=css("--ang"); g.lineWidth=2.2; g.beginPath(); for(let j=0;j<=i;j++){ j?g.lineTo(x(F[j].t),y(F[j].ext)):g.moveTo(x(F[j].t),y(F[j].ext)) } g.stroke();
+  g.fillStyle=css("--ang"); g.beginPath(); g.arc(x(F[i].t),y(F[i].ext),4.5,0,7); g.fill();
+}
+const U=(v,u)=>`${v}<span>${u}</span>`, mean=a=>a.reduce((s,v)=>s+v,0)/a.length, dec=v=>v.toFixed(1).replace(".",",");
+function show(){
+  const f=F[i], end=i>=F.length-1, cal=f.state==="calibration";
+  $("pos").value=i; $("time").textContent=f.t.toFixed(0)+" / "+TT.toFixed(0)+" "+TR.sec;
+  $("clock").textContent=Math.floor(f.t/60)+":"+String(Math.floor(f.t%60)).padStart(2,"0");
+  $("phase").className=end?"end":(cal?"":"rec"); $("phase").lastElementChild.textContent=end?TR.done:(cal?TR.cal:TR.rec);
+  const done=L.filter(r=>r.t_end<=f.t||end), n=done.length, full=done.filter(r=>r.full).length, nom=done.filter(r=>!r.muscle).length;
+  const ext=Math.max(0,f.ext), vm=Math.max(0,f.effort||0), rf=Math.max(0,f.effort_rf||0), top=Math.max(ROM,1)*1.15, pc=v=>Math.min(100,v)+"%";
+  $("k1").innerHTML=U(Math.round(ext),"°"); $("b1").style.left=pc(ext/top*100); $("b1z").style.left=pc(80/1.15); $("b1z").style.width=pc(20/1.15);
+  $("k2").innerHTML=cal?"–":U(Math.round(vm)," %"); $("b2").style.width=cal?0:pc(vm/2); $("b2").style.background=f.active?css("--emg"):css("--emg-t");
+  $("k3").innerHTML=cal?"–":U(Math.round(rf)," %"); $("b3").style.width=cal?0:pc(rf/2); $("b3").style.background=css("--ink");
+  $("k4").innerHTML=U(full," / "+n);
+  $("params").textContent=nom?TR.warn(nom,n):""; $("params").style.color=css("--bad");
+  /* all finished repetitions, three visible, the rest by swiping; rebuilt only when a repetition is added, so a swipe is not undone */
+  const key=n+lang; if(show.key!==key){ show.key=key; let h="";
+    for(let k=0;k<Math.max(3,n);k++){ const r=done[k]; h+=r?`<tr><td class="num">${k+1}</td><td><div class="amp"><span class="num">${Math.round(r.rom_deg)}°</span><div><i style="width:${Math.min(100,r.rom_deg/Math.max(ROM,1)*100)}%"></i></div></div></td>
+      <td class="num">${Math.round(r.peak)} %</td><td class="num">${Math.round(r.peakrf)} %</td>
+      <td><span class="tag ${kind(r)}"><svg><use href="#i-${sign(r)}"/></svg>${word(r)}</span></td></tr>`
+      :`<tr><td colspan="5"></td></tr>` }
+    $("rows").innerHTML=h; $("tw").scrollTop=$("tw").scrollHeight }
+  chart(); render3d();
+}
+function loop(now){
+  if(playing){acc+=(now-last)*+$("speed").value; while(acc>=DT*1000&&i<F.length-1){i++;acc-=DT*1000}
+    if(i>=F.length-1){playing=false;setPlay("again")} show()}
+  last=now; requestAnimationFrame(loop)}
+$("play").onclick=()=>{ if(i>=F.length-1) i=0; playing=!playing; setPlay(playing?"pause":"play"); show()};
+$("pos").oninput=e=>{i=+e.target.value; playing=false; setPlay("play"); show()};
+$("end").onclick=()=>{i=F.length-1; playing=false; setPlay("again"); show()};
+$("pdf").onclick=()=>{$("pdf").textContent=TR.nopdf};
+function fit(){const k=Math.min((innerWidth-24)/1298,(innerHeight-64)/818,1.6); $("fit").style.transform=`scale(${k})`; $("fit").style.height=800*k+"px"}
+addEventListener("resize",()=>{fit();show()}); fit();
+if(q.has("t")) i=Math.max(0,F.findIndex(f=>f.t>=+q.get("t"))); if(q.has("end")) i=F.length-1;
+if(q.has("az")) az=+q.get("az"); if(q.has("el")) el=+q.get("el"); if(q.has("dist")) dist=+q.get("dist");
+setLang(lang); show(); if(document.fonts) document.fonts.ready.then(show);
+if(q.has("snap")){ const im=new Image(); im.src=cv.toDataURL(); im.style="position:absolute;inset:0;width:100%;height:100%"; $("view").insertBefore(im,cv.nextSibling) }
+else if(!q.has("t")&&!q.has("end")){ playing=true; setPlay("pause") }
+requestAnimationFrame(loop);
+</script></body></html>

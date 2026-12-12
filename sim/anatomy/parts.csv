@@ -1,0 +1,42 @@
+fma,name,group,kind,faces,clip
+FMA16586,right hip bone,torso,bone,5000,
+FMA24474,right femur,thigh,bone,6000,
+FMA38928,right rectus femoris,thigh,rf,3500,above:30
+FMA38930,right vastus lateralis,thigh,muscle,3500,above:30
+FMA38932,right vastus medialis,thigh,vm,4000,above:30
+FMA38934,right vastus intermedius,thigh,muscle,2500,above:30
+FMA22354,right sartorius,thigh,muscle,2000,above:30
+FMA22425,right tensor fasciae latae,thigh,muscle,1500,
+FMA24486,right patella,shank,bone,1200,
+FMA24477,right tibia,shank,bone,5000,
+FMA24480,right fibula,shank,bone,2500,
+FMA22544,right tibialis anterior,shank,muscle,2500,
+FMA45957,medial head of right gastrocnemius,shank,muscle,2500,below:-14
+FMA45960,lateral head of right gastrocnemius,shank,muscle,2500,below:-14
+FMA22558,right soleus,shank,muscle,2500,
+FMA24482,right talus,shank,bone,800,
+FMA24497,right calcaneus,shank,bone,1000,
+FMA24500,navicular bone of right foot,shank,bone,400,
+FMA24521,right medial cuneiform bone,shank,bone,300,
+FMA24523,right intermediate cuneiform bone,shank,bone,300,
+FMA24525,right lateral cuneiform bone,shank,bone,300,
+FMA24528,right cuboid bone,shank,bone,400,
+FMA24507,right first metatarsal bone,shank,bone,400,
+FMA24509,right second metatarsal bone,shank,bone,300,
+FMA24511,right third metatarsal bone,shank,bone,300,
+FMA24513,right fourth metatarsal bone,shank,bone,300,
+FMA24515,right fifth metatarsal bone,shank,bone,300,
+FMA43253,proximal phalanx of right big toe,shank,bone,200,
+FMA32650,distal phalanx of right big toe,shank,bone,200,
+FMA32634,proximal phalanx of right second toe,shank,bone,150,
+FMA32636,proximal phalanx of right third toe,shank,bone,150,
+FMA32638,proximal phalanx of right fourth toe,shank,bone,150,
+FMA32640,proximal phalanx of right little toe,shank,bone,150,
+FMA22358,right semitendinosus,thigh,muscle,2000,above:30
+FMA22448,right semimembranosus,thigh,muscle,2000,above:30
+FMA45888,long head of right biceps femoris,thigh,muscle,2000,above:30
+FMA45891,short head of right biceps femoris,thigh,muscle,1200,above:30
+FMA43883,right gracilis,thigh,muscle,1500,above:30
+FMA22459,right adductor magnus,thigh,muscle,2500,
+FMA22552,right fibularis longus,shank,muscle,1500,
+FMA22548,right extensor digitorum longus,shank,muscle,1500,

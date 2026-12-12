@@ -1,0 +1,13 @@
+{
+ "outer_size_mm": [
+  58.0,
+  29.0,
+  14.2
+ ],
+ "shell_volume_mm3": 7354,
+ "shell_mass_g_pa12": 7.4,
+ "interference_mm3": {},
+ "magnet_to_antenna_end_mm": 37.7,
+ "free_above_battery_mm": 0.5,
+ "free_above_tallest_part_mm": 0.5
+}

@@ -1,0 +1,31 @@
+name,unit,expression,comment
+pcb_l,mm,42 mm,Carrier board length [routed board hw/out/carrier.kicad_pcb]
+pcb_w,mm,24 mm,Carrier board width [routed board]
+pcb_t,mm,1.0 mm,Carrier board thickness
+comp_h,mm,4.46 mm,Tallest part above the carrier: XIAO board 1.25 mm + its USB-C socket 3.21 mm [Seeed 3D model XIAO-nRF52840 v15.step]
+bat_l,mm,27.5 mm,Jauch LP402025JU length max 27.0 mm + 0.5 [Jauch data sheet rev. 1.1 10/2022]
+bat_w,mm,21 mm,Jauch LP402025JU width max 20.5 mm + 0.5 [Jauch data sheet]
+bat_t,mm,4.5 mm,Jauch LP402025JU thickness max 4.2 mm as delivered and 4.5 mm after cycling [Jauch data sheet]
+bat_gap,mm,0.5 mm,Gap above the swollen cell (foam pad)
+wall,mm,1.6 mm,Wall thickness for MJF PA12 [estimate; ask the print shop for their minimum]
+clear,mm,0.4 mm,Clearance around the PCB
+top_gap,mm,0.5 mm,Gap between the tallest part and the lid
+fillet_out,mm,3 mm,Outer fillet: no sharp edges against the skin and easy to wipe
+seal_w,mm,1.2 mm,Gasket groove width (1 mm cord)
+seal_d,mm,0.8 mm,Gasket groove depth
+strap_w,mm,25 mm,Elastic strap width (38 mm does not fit the 28 mm short side)
+strap_slot,mm,2.5 mm,Strap slot height
+lug_l,mm,6 mm,Strap lug length on each side
+pogo_d,mm,2.0 mm,Charging pad diameter
+pogo_pitch,mm,5.0 mm,Charging pad spacing
+magnet_d,mm,4.0 mm,Alignment magnet diameter
+magnet_t,mm,1.0 mm,Alignment magnet thickness (1.5 mm does not fit a 1.6 mm floor)
+snap_d,mm,3.9 mm,ECG electrode stud diameter (standard snap)
+elec_pitch,mm,20 mm,Centre-to-centre distance in an electrode pair (SENIAM practice)
+lead_hole,mm,2.2 mm,Exit hole for one electrode lead
+xiao_l,mm,21 mm,Seeed XIAO nRF52840 Sense length [Seeed footprint; 20.95 in the Seeed 3D model]
+xiao_w,mm,17.8 mm,XIAO width [Seeed KiCad footprint]
+xiao_t,mm,1.25 mm,XIAO board thickness [Seeed 3D model]
+body_l,mm,pcb_l + 2 * (clear + wall),Derived: outer length without lugs
+body_w,mm,pcb_w + 2 * (clear + wall),Derived: outer width
+body_h,mm,wall + bat_t + bat_gap + pcb_t + comp_h + top_gap + wall,Derived: outer height

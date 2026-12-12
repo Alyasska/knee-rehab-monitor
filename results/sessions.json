@@ -1,0 +1,212 @@
+[
+ {
+  "record": "10Nsen",
+  "calibrated": true,
+  "reference_reps": 4,
+  "counted": 4,
+  "full": 4,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 67.6,
+  "effort_peak_pct": 374
+ },
+ {
+  "record": "11Nsen",
+  "calibrated": true,
+  "reference_reps": 2,
+  "counted": 2,
+  "full": 2,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 64.8,
+  "effort_peak_pct": 134
+ },
+ {
+  "record": "1Nsen",
+  "calibrated": true,
+  "reference_reps": 3,
+  "counted": 3,
+  "full": 3,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 47.9,
+  "effort_peak_pct": 120
+ },
+ {
+  "record": "3Nsen",
+  "calibrated": true,
+  "reference_reps": 3,
+  "counted": 3,
+  "full": 3,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 59.4,
+  "effort_peak_pct": 272
+ },
+ {
+  "record": "4Nsen",
+  "calibrated": true,
+  "reference_reps": 3,
+  "counted": 3,
+  "full": 3,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 68.7,
+  "effort_peak_pct": 84
+ },
+ {
+  "record": "5Nsen",
+  "calibrated": true,
+  "reference_reps": 3,
+  "counted": 3,
+  "full": 3,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 53.2,
+  "effort_peak_pct": 61
+ },
+ {
+  "record": "6Nsen",
+  "calibrated": true,
+  "reference_reps": 5,
+  "counted": 5,
+  "full": 5,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 77.9,
+  "effort_peak_pct": 164
+ },
+ {
+  "record": "7Nsen",
+  "calibrated": true,
+  "reference_reps": 4,
+  "counted": 4,
+  "full": 4,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 57.8,
+  "effort_peak_pct": 107
+ },
+ {
+  "record": "8Nsen",
+  "calibrated": true,
+  "reference_reps": 3,
+  "counted": 3,
+  "full": 3,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 50.8,
+  "effort_peak_pct": 253
+ },
+ {
+  "record": "9Nsen",
+  "calibrated": true,
+  "reference_reps": 3,
+  "counted": 3,
+  "full": 3,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 48.4,
+  "effort_peak_pct": 149
+ },
+ {
+  "record": "10Asen",
+  "calibrated": true,
+  "reference_reps": 4,
+  "counted": 4,
+  "full": 4,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 70.8,
+  "effort_peak_pct": 97
+ },
+ {
+  "record": "11Asen",
+  "calibrated": true,
+  "reference_reps": 3,
+  "counted": 3,
+  "full": 3,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 74.3,
+  "effort_peak_pct": 140
+ },
+ {
+  "record": "1Asen",
+  "calibrated": true,
+  "reference_reps": 1,
+  "counted": 1,
+  "full": 1,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 74.4,
+  "effort_peak_pct": 104
+ },
+ {
+  "record": "2Asen",
+  "calibrated": true,
+  "reference_reps": 2,
+  "counted": 2,
+  "full": 0,
+  "muscle_not_detected": 2,
+  "rom_deg_mean": 96.8,
+  "effort_peak_pct": 180
+ },
+ {
+  "record": "3Asen",
+  "calibrated": true,
+  "reference_reps": 3,
+  "counted": 3,
+  "full": 3,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 74.3,
+  "effort_peak_pct": 131
+ },
+ {
+  "record": "4Asen",
+  "calibrated": true,
+  "reference_reps": 1,
+  "counted": 1,
+  "full": 1,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 64.7,
+  "effort_peak_pct": 54
+ },
+ {
+  "record": "5Asen",
+  "calibrated": true,
+  "reference_reps": 4,
+  "counted": 4,
+  "full": 4,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 73.4,
+  "effort_peak_pct": 139
+ },
+ {
+  "record": "6Asen",
+  "calibrated": true,
+  "reference_reps": 5,
+  "counted": 5,
+  "full": 5,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 66.4,
+  "effort_peak_pct": 207
+ },
+ {
+  "record": "7Asen",
+  "calibrated": true,
+  "reference_reps": 1,
+  "counted": 1,
+  "full": 1,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 71.5,
+  "effort_peak_pct": 122
+ },
+ {
+  "record": "8Asen",
+  "calibrated": true,
+  "reference_reps": 1,
+  "counted": 1,
+  "full": 1,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 61.0,
+  "effort_peak_pct": 219
+ },
+ {
+  "record": "9Asen",
+  "calibrated": true,
+  "reference_reps": 2,
+  "counted": 2,
+  "full": 2,
+  "muscle_not_detected": 0,
+  "rom_deg_mean": 74.2,
+  "effort_peak_pct": 186
+ }
+]
