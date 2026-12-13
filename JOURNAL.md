@@ -255,3 +255,41 @@ Also changed after the review, to agree with the concept document: strap instead
 Not done: a review of these last corrections; the one-off early-packet case (finding 13: about 10 s of 10 ms error in the
 first minute) is left as it is.
 
+
+## 2026-12-13: thigh cuff, electrode sites, lead exit
+
+- The thigh strap and five separate leads were replaced by a wrap-around cuff with snap sockets (decision of the author):
+  staff who are not EMG specialists then place the electrodes at the same sites every session. Cost: sites are set by the
+  cuff and a mark over the patella, not by palpation; the rectus femoris pair is at 185 mm above the knee axis, below the
+  SENIAM point (251 mm in this atlas).
+- Electrode sites are computed in `sim/anatomy/build.py`: level from the SENIAM lines, position around the thigh from the
+  muscle belly of the atlas, both limited by the cuff. A first version put the pairs on the bare landmark lines and they
+  missed the muscle patches, because the atlas bones and the skin of the figure are two different bodies.
+- Only the belly of rectus femoris is tinted now; before, the tint ran down the tendon to the patella.
+- Reference electrode: tried over the patella, rejected (skin folds there when the knee bends); now lateral distal thigh.
+- What is worn (cuff, strap, modules, electrodes, cable) follows the skin vertex by vertex when the knee bends; before, the
+  rigid strap cut into the skin, which moves up to 12 mm at that level.
+- The lead exit (grommet and 12 mm of cable) is a part of the enclosure model and is drawn from the same mesh on the
+  clinician screen. The worn module is turned so that the exit faces the knee.
+- Kazakh interface strings rewritten in technical register; the word for "extension" no longer doubles as "recording".
+- Video: no title card, captions as a data strip (name, labelled values), frames taken several per browser start
+  (build time about 3.5 minutes instead of about 25).
+- Not reviewed by a second reader. seniam.org could not be opened; the rules come from papers that quote them.
+- Later the same day, after the author looked at the screen: cuff black, closure visible (overlapping end, two hook straps
+  on loop patches), leads on the outside in guides with colour-coded snap connectors so that a lead can be replaced,
+  reference electrode moved to 53 mm above the knee axis on the outer side (below the lower strap), couch front moved clear
+  of the calf (the calf entered the cushion by 5 mm at rest). Blender (.tools/blender) was not used for this: what is worn
+  has to bend with the skin in the page, so it is built by the same script as the leg.
+
+Later the same day: the strap lugs were removed from the enclosure (46 x 28 x 14.2 mm, shell 6.6 g). The module snaps into a
+printed cradle with a hook pad underneath; the cradle holds on the loop face of the cuff and of the shank strap (now 38 mm).
+The five leads are one harness with a plug into the side of the module. Nothing is sewn to the cuff except the grommets, so
+module, cradle, harness and electrodes come off. Not tested: snap force, hold of the hook pad during exercise, contact
+quality of a plug that is mated daily (the model still uses the JST SH socket). The cuff is a contoured strip cut to a size
+class (416 to 603 mm for the body of the figure), 40 to 275 mm above the knee axis; rectus femoris pair at 243 mm.
+
+Then the hook pad under the cradle was dropped: the cradle is riveted to the cuff and to the shank strap (two 3 mm rivets,
+26 mm apart), so the module always sits in the same place. Module, harness and electrodes still come off.
+
+Rivets dropped as well (washers on the skin side, soft neoprene): the cradle has a flange with stitch holes and is sewn on,
+as the stitched-in sensor cradle of Noraxon Ultium Motion straps. One printed part, no hardware.

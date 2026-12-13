@@ -34,6 +34,9 @@ rows.append(("repetition count equals the goniometer reference", bool(m) and m[1
 
 c = json.loads((HERE / "cad" / "out" / "checks.json").read_text())
 rows.append(("enclosure: no parts overlap", not c["interference_mm3"], f"outer {c['outer_size_mm']} mm, as last built by cad/module.py (not rebuilt here)"))
+code, out = run("cad/cuff.py")
+m = re.search(r"length (\d+) to (\d+) mm", out)
+rows.append(("cuff: grommets clear of edges and of the double part", code == 0 and bool(m), f"strip {m[1]} to {m[2]} mm, 5 grommets" if m else out.strip()[-80:]))
 
 SIM, CAD, HW = HERE / "sim", HERE / "cad", HERE / "hw"
 scene = [SIM / "clinic_template.html", SIM / "anatomy" / "leg.json", SIM / "anatomy" / "build.py"]

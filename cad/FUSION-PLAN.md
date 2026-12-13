@@ -46,7 +46,7 @@ one model, one suppressed feature.
 2. Dummy bodies: PCB, battery under it, BLE module with a 5 mm keep-out past the board edge for the antenna.
 3. Base: sketch `body_l x body_w`, extrude, shell `wall`, PCB ledge and two locating pins.
 4. Lid: same outline, tongue into the base, gasket groove `seal_w x seal_d`.
-5. Strap lugs on the short sides, slot `strap_w x strap_slot`.
+5. No strap lugs: two pockets in the long walls for the snap arms of the cradle (see `cad/module.py`).
 6. Charging pads and magnet pockets in the base.
 7. Lead exits (module A only), on the side facing the skin.
 8. Fillets last. Section analysis: check every gap in the stack against the table.

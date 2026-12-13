@@ -13,19 +13,15 @@ top_gap,mm,0.5 mm,Gap between the tallest part and the lid
 fillet_out,mm,3 mm,Outer fillet: no sharp edges against the skin and easy to wipe
 seal_w,mm,1.2 mm,Gasket groove width (1 mm cord)
 seal_d,mm,0.8 mm,Gasket groove depth
-strap_w,mm,25 mm,Elastic strap width (38 mm does not fit the 28 mm short side)
-strap_slot,mm,2.5 mm,Strap slot height
-lug_l,mm,6 mm,Strap lug length on each side
 pogo_d,mm,2.0 mm,Charging pad diameter
 pogo_pitch,mm,5.0 mm,Charging pad spacing
 magnet_d,mm,4.0 mm,Alignment magnet diameter
 magnet_t,mm,1.0 mm,Alignment magnet thickness (1.5 mm does not fit a 1.6 mm floor)
 snap_d,mm,3.9 mm,ECG electrode stud diameter (standard snap)
 elec_pitch,mm,20 mm,Centre-to-centre distance in an electrode pair (SENIAM practice)
-lead_hole,mm,2.2 mm,Exit hole for one electrode lead
 xiao_l,mm,21 mm,Seeed XIAO nRF52840 Sense length [Seeed footprint; 20.95 in the Seeed 3D model]
 xiao_w,mm,17.8 mm,XIAO width [Seeed KiCad footprint]
 xiao_t,mm,1.25 mm,XIAO board thickness [Seeed 3D model]
-body_l,mm,pcb_l + 2 * (clear + wall),Derived: outer length without lugs
+body_l,mm,pcb_l + 2 * (clear + wall),Derived: outer length
 body_w,mm,pcb_w + 2 * (clear + wall),Derived: outer width
 body_h,mm,wall + bat_t + bat_gap + pcb_t + comp_h + top_gap + wall,Derived: outer height

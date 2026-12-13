@@ -26,8 +26,8 @@ The HTML pages are self-contained files and open from disk.
 | Measured quantities | surface EMG of vastus medialis and rectus femoris (2 differential channels), thigh tilt | shank tilt |
 | Main components | Seeed XIAO nRF52840 Sense (nRF52840 MCU with Bluetooth LE, LSM6DS3TR-C 6-axis IMU, charger), TI ADS1292 analog front end (24-bit, 2 channels, right-leg-drive amplifier) | XIAO nRF52840 Sense only |
 | PCB | `hw/out/carrier.kicad_pcb`, 42 x 24 mm, 2 layers, 35 components | `hw/out/shank.kicad_pcb`, same outline, 6 components |
-| Patient interface | elastic strap; five disposable gel electrodes on leads (two bipolar pairs with 20 mm inter-electrode distance and one reference electrode driven by the RLD amplifier) | elastic strap below the knee |
-| Enclosure | 46 x 28 x 14.2 mm body, 58 x 29 mm over the strap lugs, PA12 (MJF), shell mass 7.4 g | same, without the lead exit |
+| Patient interface | wrap-around thigh cuff with hook-and-loop closure and five snap sockets at fixed sites; five disposable gel electrodes with a standard snap stud are snapped in before donning (two bipolar pairs with 20 mm inter-electrode distance and one reference electrode driven by the RLD amplifier); leads on the outside of the cuff, joined in one harness that plugs into the module; the module snaps into a cradle sewn to the cuff; module, harness and electrodes come off | strap below the knee, 38 mm, same sewn-on cradle |
+| Enclosure | 46 x 28 x 14.2 mm, no strap lugs, PA12 (MJF), shell mass 6.6 g; snaps into a cradle sewn to the cuff or strap (59.8 x 41.8 mm with its flange), 15.7 mm high on the fabric; opening for the plug of the electrode lead harness | same, without the plug opening |
 | Cell | Jauch LP402025JU Li-polymer, 140 mAh minimum, maximum 27.0 x 20.5 x 4.5 mm [Jauch data sheet rev. 1.1] | same |
 
 Knee flexion is computed on the tablet as thigh tilt minus shank tilt after both streams have been brought to a common time
@@ -153,6 +153,23 @@ worked, so the high threshold is the right one and the late onset does not matte
 timing is needed only when the sensor starts a motor (version 3), and that needs a different
 method and data with a true EMG-onset reference.
 
+## Thigh cuff
+
+The cuff is a bought neoprene thigh wrap with five holes and a sewn-on cradle for the module added. Module, lead harness and electrodes come off; the cuff with its bare plastic cradle is cleaned on its own. Pattern: `cad/out/cuff_flat.svg`
+(`python cad/cuff.py`); the same geometry is drawn on the figure of the clinician screen.
+
+| Item | What | Source, status |
+|---|---|---|
+| Wrap | adjustable neoprene thigh wrap, 3 mm, loop-faced outside, bound edges, two hook straps; about 235 mm high | reference product: Mueller Adjustable Thigh Support, item 4491, one size for 38 to 88 cm round the thigh, 25.99 USD on the maker's site (read 2026-12-13); that item contains natural rubber latex, so the product needs a latex-free equivalent |
+| Cut to size | the inner end is cut so that the ends lie double over 80 degrees at the back; for the body of the figure the strip is 416 mm at the lower edge and 603 mm at the upper edge | own pattern; one-size strips (listed at about 660 mm) are too long for a lean thigh: the inner end comes round under the sensors |
+| Grommets, 5 | hole for the snap connector of a lead, 14 mm, at least 22 mm from any edge | size to be set from the connector that is bought |
+| Lead harness | five snap lead wires for 4 mm electrode studs joined in one 5-pin plug that goes into the side of the module; on the outside of the cuff, in hook-backed clips | not selected; the model uses the JST SH socket of the board, which is not made for daily mating |
+| Cradle | one printed part: tray with two snap arms that catch pockets in the module and a 5 mm flange with 32 stitch holes (1.5 mm, every 5 mm); sewn on with polyester thread; the same part on the shank strap | modelled in `cad/module.py`, printed with the enclosure (MJF PA12; walls 1.0 mm or more, the least JLC3DP recommends, read 2026-12-13); commercial precedent: the stitched-in sensor cradle of Noraxon Ultium Motion straps; snap force not tested |
+| Electrodes | disposable gel electrodes with a 4 mm snap stud, small enough for 20 mm centre distance; snapped on from the inside before donning | not selected |
+
+Use: electrodes are snapped onto the connectors from the inside, the mark on the lower edge is put over the middle of the
+patella, the cuff is wrapped round the thigh and the two straps are closed.
+
 ## Run
 ```
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -205,7 +222,8 @@ differences are listed at the top of `monitor/detectors.py`.
 - The recordings are not from patients after surgery, there are 21 of them, and there is no reference for the true EMG onset (timing is judged against knee movement).
 - Boards: placed by script and routed by an autorouter, then checked against KiCad's default rules and the datasheet wiring. Not reviewed by hand for analog layout; the input filter, the reference-electrode resistor and the three resistors that hold RESET, START and CS are my own values; `hw/design.py` lists what the firmware must respect for the wiring to be right; noise, radio interference and electrical safety can only be shown on a soldered board.
 - Enclosure: the lid is held by one screw and a hook at the antenna end, and the hook is not modelled; the lead exit needs a grommet to stay splash-proof; the charging dock is not modelled.
-- Electrode sites, the reference-electrode site (lateral distal thigh) and lead routing are drawn on the figure as a design intent; they have not been validated on a person.
+- Electrode sites start from the SENIAM recommendations (Hermens et al., 2000): rectus femoris at 50 % of the line from the anterior superior iliac spine to the superior edge of the patella, pair along that line; vastus medialis at 80 % of the line from the anterior superior iliac spine to the medial joint space, pair across that line; inter-electrode distance 20 mm. Three deviations, all in `sim/anatomy/build.py`: (1) around the thigh each pair is centred on the skin over the muscle belly of the atlas, because the atlas bones and the skin of the figure do not match well enough for the line alone; (2) the level is limited by the muscle belly and by the cuff (40 to 275 mm above the knee axis, every grommet at least 22 mm from an edge): the rectus femoris pair is at 243 mm (the line gives 251 mm), the vastus medialis pair at 65 mm (the line gives 96 mm, the middle of the belly in this atlas is 35 to 70 mm); (3) the reference electrode is on the outer side of the distal thigh, 63 mm above the knee axis, over the iliotibial tract, not at the SENIAM site (ankle or C7). With a cuff the sites are set by a mark placed over the middle of the patella, not by palpating landmarks on each patient. The SENIAM text was taken from the published summary and secondary sources, since seniam.org could not be opened. Sites have not been validated on a person.
+- Thigh cuff: a pattern (`cad/cuff.py` -> `cad/out/cuff_flat.svg`) and a drawing on the figure, from one body model. Not made, not fitted on people. Not designed: size classes, the curvature of the flat piece, strain relief of the leads, seal of the plug opening. Requirements it has to meet, none verified: materials in skin contact to ISO 10993-1, wipe disinfection between patients, electrodes registered as medical devices, patient connections that cannot touch other conductive parts (IEC 60601-1).
 - Battery life (about 28 h, an estimate printed by `hw/test_board.py`, not a check) rests on assumed currents for the radio and the tilt sensor; only the 0.28 mA of the ADS1292 is from a datasheet.
 - The motor driver is tested in simulation only; the hardware path has not been run on the motor since the rewrite.
 - The synchronisation code and the board checks were reviewed twice by an independent reader and corrected each time (see `JOURNAL.md`); the corrections after the second review have not been reviewed again.

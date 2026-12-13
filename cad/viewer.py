@@ -12,10 +12,10 @@ HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from module import OUT, build
 
-LIFT = {"lid": 24, "xiao_board": 13, "xiao_shield": 13, "xiao_usb": 13, "emg_front_end": 9, "emg_inputs": 9,
-        "pcb": 9, "battery": 4, "charge_pad_1": -5, "charge_pad_2": -5, "magnet_1": -8, "magnet_2": -8}
+LIFT = {"lid": 20, "xiao_board": 13, "xiao_shield": 13, "xiao_usb": 13, "emg_front_end": 9, "emg_inputs": 9,
+        "pcb": 9, "lead_exit": 9, "battery": 4, "charge_pad_1": -5, "charge_pad_2": -5, "magnet_1": -8, "magnet_2": -8, "cradle": -7}
 LABEL = {"base": "Основание", "lid": "Крышка", "battery": "Аккумулятор",
-         "charge_pad_1": "Зарядка", "magnet_1": "Магниты"}
+         "charge_pad_1": "Зарядка", "magnet_1": "Магниты", "lead_exit": "Разъём жгута электродов", "cradle": "Ложемент (вшивается)"}
 METAL = {"battery", "xiao_shield", "xiao_usb", "charge_pad_1", "charge_pad_2", "magnet_1", "magnet_2"}
 
 
@@ -47,7 +47,7 @@ def main():
     three = base64.b64encode((HERE / "viewer" / "lib" / "three.module.js").read_bytes()).decode()
     html = (HERE / "viewer" / "template.html").read_text()
     html = html.replace("/*THREE*/", "data:text/javascript;base64," + three).replace("/*PARTS*/", json.dumps(data))
-    html = html.replace("/*SIZE*/", f"{p['body_l'] + 2 * p['lug_l']:.0f} × {max(p['body_w'], p['strap_w'] + 4):.0f} × {p['body_h']:.1f} мм с проушинами")
+    html = html.replace("/*SIZE*/", f"{p['body_l']:.0f} × {p['body_w']:.0f} × {p['body_h']:.1f} мм")
     (OUT / "module_viewer.html").write_text(html)
     print(OUT / "module_viewer.html", round(len(html) / 1e6, 1), "MB")
 

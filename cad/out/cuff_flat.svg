@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" font-family="Liberation Sans, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#fff"/>
+<polygon points="981.7,410.2 981.7,46.0 47.7,46.0 46.0,98.0 65.1,150.1 104.1,202.1 166.2,254.1 245.1,306.2 303.5,358.2 336.4,410.2" fill="#f3f5f6" stroke="#0f2a3d" stroke-width="1.5"/>
+<polygon points="981.7,410.2 981.7,46.0 813.8,46.0 814.8,98.0 816.5,150.1 825.7,202.1 840.2,254.1 858.4,306.2 867.7,358.2 870.3,410.2" fill="#e3e8eb"/>
+<polygon points="447.8,410.2 417.5,358.2 368.4,306.2 307.7,254.1 260.1,202.1 230.3,150.1 212.9,98.0 215.5,46.0 47.7,46.0 46.0,98.0 65.1,150.1 104.1,202.1 166.2,254.1 245.1,306.2 303.5,358.2 336.4,410.2" fill="#e3e8eb"/>
+<text x="60.0564073737039" y="64.0" fill="#566b7b">inner end, lies under</text>
+<text x="969.2910674784712" y="64.0" text-anchor="end" fill="#566b7b">outer end, lies on top</text>
+<path d="M928.9910674784711,278.5 H1021.9910674784712 A21.7,21.7 0 0 1 1043.6910674784713,300.2 V334.3 A21.7,21.7 0 0 1 1021.9910674784712,356.0 H928.9910674784711 Z" fill="#cfd6db" stroke="#0f2a3d"/>
+<text x="986.3410674784711" y="321.25" text-anchor="middle">hook strap 50 mm</text>
+<path d="M928.9910674784711,123.5 H1021.9910674784712 A21.7,21.7 0 0 1 1043.6910674784713,145.2 V179.3 A21.7,21.7 0 0 1 1021.9910674784712,201.0 H928.9910674784711 Z" fill="#cfd6db" stroke="#0f2a3d"/>
+<text x="986.3410674784711" y="166.25" text-anchor="middle">hook strap 50 mm</text>
+<rect x="412.7787782796073" y="207.355" width="92.69" height="64.78999999999999" rx="6" fill="#2a79a0" fill-opacity=".15" stroke="#2a79a0"/>
+<text x="459.1237782796073" y="201.355" text-anchor="middle">cradle, sewn on through its flange  (s 337, y 110)</text>
+<circle cx="484.5433214763201" cy="283.61500177383425" r="3" fill="#0f2a3d"/><text x="491.5433214763201" y="287.61500177383425" fill="#566b7b">lead exit</text>
+<rect x="523.0392607556253" y="296.6650017738342" width="12" height="8" fill="none" stroke="#566b7b" stroke-dasharray="3 2"/>
+<rect x="305.85354847350357" y="117.95" width="12" height="8" fill="none" stroke="#566b7b" stroke-dasharray="3 2"/>
+<rect x="584.1444418567075" y="331.85" width="12" height="8" fill="none" stroke="#566b7b" stroke-dasharray="3 2"/>
+<rect x="502.43260618635867" y="369.05" width="12" height="8" fill="none" stroke="#566b7b" stroke-dasharray="3 2"/>
+<circle cx="333.32953246033674" cy="110.96535258365166" r="10.85" fill="#fff" stroke="#8fa6bd" stroke-width="3"/>
+<text x="333.32953246033674" y="114.96535258365166" text-anchor="middle" font-size="11">1</text>
+<circle cx="331.863645134887" cy="80.23464741634834" r="10.85" fill="#fff" stroke="#8fa6bd" stroke-width="3"/>
+<text x="331.863645134887" y="84.23464741634834" text-anchor="middle" font-size="11">2</text>
+<circle cx="609.5364258155638" cy="375.2872362538836" r="10.85" fill="#fff" stroke="#c8452c" stroke-width="3"/>
+<text x="609.5364258155638" y="379.2872362538836" text-anchor="middle" font-size="11">3</text>
+<circle cx="634.522381588097" cy="367.7127637461164" r="10.85" fill="#fff" stroke="#c8452c" stroke-width="3"/>
+<text x="634.522381588097" y="371.7127637461164" text-anchor="middle" font-size="11">4</text>
+<circle cx="495.8984952222749" cy="374.6" r="10.85" fill="#fff" stroke="#2e9e6b" stroke-width="3"/>
+<text x="495.8984952222749" y="378.6" text-anchor="middle" font-size="11">5</text>
+<line x1="599.0319344186421" y1="410.25" x2="599.0319344186421" y2="385.45" stroke="#0f7d6f" stroke-width="4"/>
+<text x="599.0319344186421" y="426.25" text-anchor="middle" fill="#0f7d6f">patella mark (s 247)</text>
+<text x="659.0586208179642" y="448.25" text-anchor="middle" font-weight="bold">416 mm at the lower edge (thigh 344)</text>
+<text x="514.6737374260875" y="36.0" text-anchor="middle" font-weight="bold">603 mm at the upper edge (thigh 494)</text>
+<text x="32.0" y="228.125" text-anchor="middle" font-weight="bold" transform="rotate(-90 32.0 228.125)">235 mm</text>
+<text x="46" y="480.25" font-weight="bold">Grommets, 14 mm hole: s back from the edge of the outer end, y up from the lower edge, mm</text>
+<text x="46" y="502.25">1  RF   s 418   y 193</text>
+<text x="216" y="502.25">2  RF   s 419   y 213</text>
+<text x="386" y="502.25">3  VM   s 240   y 23</text>
+<text x="556" y="502.25">4  VM   s 224   y 27</text>
+<text x="726" y="502.25">5  REF   s 313   y 23</text>
+<text x="46" y="530.25" fill="#566b7b">Neoprene 3 mm, outer face loop fabric, edges bound. Cradle sewn on; lead clips (dashed) hold by hook pads. The ends lie double over 80 degrees at the back of the thigh.</text>
+<text x="46" y="548.25" fill="#566b7b">Lower edge worn 40 mm above the knee axis (about 20 mm above the patella). Unrolled view: the true flat piece is a curved band.</text>
+<text x="46" y="566.25" fill="#566b7b">Positions from one body model (right thigh): fit on people before use.</text>
+</svg>

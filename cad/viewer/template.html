@@ -28,17 +28,17 @@ import * as T from "/*THREE*/";
 const PARTS = /*PARTS*/;
 const cv = document.getElementById("c");
 const r = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true});
-r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.shadowMap.enabled = false; r.shadowMap.type = T.PCFSoftShadowMap;
 r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 0.95;
 const scene = new T.Scene();
 const cam = new T.PerspectiveCamera(32, 1, 1, 2000);
 scene.add(new T.HemisphereLight(0xffffff, 0xb0b4b6, 1.9));
-const sun = new T.DirectionalLight(0xffffff, 2.4); sun.position.set(60, 120, 80); sun.castShadow = true;
+const sun = new T.DirectionalLight(0xffffff, 2.4); sun.position.set(60, 120, 80); sun.castShadow = false;
 sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -60, right: 60, top: 60, bottom: -60, near: 10, far: 400});
 sun.shadow.bias = -0.0005; scene.add(sun);
 const fill = new T.DirectionalLight(0xdfeaff, 0.7); fill.position.set(-80, 40, -60); scene.add(fill);
 const floor = new T.Mesh(new T.PlaneGeometry(600, 600), new T.ShadowMaterial({opacity: 0.18}));
-floor.rotation.x = -Math.PI / 2; floor.position.y = -0.02; floor.receiveShadow = true; scene.add(floor);
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.02; floor.visible = false;
 
 const root = new T.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);   // CAD z up -> screen y up
 const meshes = [];
@@ -55,7 +55,7 @@ for (const p of PARTS) {
     mat = new T.MeshStandardMaterial({color: new T.Color().setRGB(...p.color, T.SRGBColorSpace), roughness: p.metal ? 0.4 : 0.62, metalness: p.metal ? 0.25 : 0.0});
   }
   const m = new T.Mesh(g, mat);
-  m.castShadow = m.receiveShadow = true; m.userData = p; root.add(m); meshes.push(m);
+  m.castShadow = m.receiveShadow = false; m.userData = p; root.add(m); meshes.push(m);
 }
 const list = document.getElementById("list");
 for (const p of PARTS) if (p.label) {

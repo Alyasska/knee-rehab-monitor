@@ -124,10 +124,10 @@ const TXT={
      pdf:"Отчёт PDF",finish:"Завершить",nopdf:"В демо недоступно",cal:"Калибровка",rec:"Запись",done:"Сеанс завершён",calc:"калибровка",sec:"с",ok:"засчитан",novm:"VM не активна",short:"неполная амплитуда",
      warn:(a,b)=>`VM не определяется в ${a} из ${b} повторов. Проверьте электроды.`,play:"Пуск",pause:"Пауза",again:"Сначала",
      demo:n=>`Демо: открытая запись ${n}, не пациент. Фигура: MakeHuman, CC0. Мышцы: BodyParts3D © DBCLS, CC BY-SA 2.1 JP.`},
- kk:{patient:"Науқас № 14",exercise:"Отырып тізені жазу, оң аяқ",ext:"Жазылу",reps:"Қайталау",session:"Сеанс барысы",extl:"жазылу",target:"мақсат",range:"Амплитуда",pvm:"VM шыңы",prf:"RF шыңы",result:"Нәтиже",
-     pdf:"PDF есеп",finish:"Аяқтау",nopdf:"Демода қолжетімсіз",cal:"Калибрлеу",rec:"Жазу жүріп жатыр",done:"Сеанс аяқталды",calc:"калибрлеу",sec:"с",ok:"есептелді",novm:"VM белсенді емес",short:"амплитуда толық емес",
-     warn:(a,b)=>`VM анықталмады: ${b} қайталаудың ${a}-і. Электродтарды тексеріңіз.`,play:"Бастау",pause:"Кідірту",again:"Басынан",
-     demo:n=>`Демо: ашық жазба ${n}, науқас емес. Фигура: MakeHuman, CC0. Бұлшықеттер: BodyParts3D © DBCLS, CC BY-SA 2.1 JP.`}};
+ kk:{patient:"Пациент № 14",exercise:"Тізе буынын жазу, отырған қалыпта, оң аяқ",ext:"Жазу бұрышы",reps:"Қайталау саны",session:"Сеанс барысы",extl:"жазу бұрышы",target:"мақсатты аймақ",range:"Амплитуда",pvm:"VM макс.",prf:"RF макс.",result:"Нәтиже",
+     pdf:"Есеп (PDF)",finish:"Аяқтау",nopdf:"Демо нұсқада жоқ",cal:"Калибрлеу",rec:"Тіркеу",done:"Сеанс аяқталды",calc:"калибрлеу",sec:"с",ok:"есепке алынды",novm:"VM белсенділігі жоқ",short:"амплитуда жеткіліксіз",
+     warn:(a,b)=>`VM тіркелмеді: ${a}/${b} қайталау. Электродтарды тексеріңіз.`,play:"Бастау",pause:"Тоқтату",again:"Қайта бастау",
+     demo:n=>`Демо: ашық дерекқор жазбасы ${n}, пациент емес. Дене моделі: MakeHuman, CC0. Бұлшықеттер: BodyParts3D © DBCLS, CC BY-SA 2.1 JP.`}};
 let lang=TXT[q.get("lang")]?q.get("lang"):"en", TR=TXT[lang], playState="play";
 function setLang(l){ lang=l; TR=TXT[l]; document.documentElement.lang=l; document.title=TR.patient;
   for(const e of document.querySelectorAll("[data-i]")) e.textContent=TR[e.dataset.i];
@@ -154,7 +154,9 @@ const H=LEG.hip, torso=new T.Group(); torso.position.set(0,H[2]-H[1],-H[1]-H[2])
 const left=new T.Group(); left.scale.x=-1; left.position.x=2*LEG.midline_x; root.add(left);
 const legL=new T.Group(); legL.rotation.x=-Math.PI/2; left.add(legL); const shankL=new T.Group(); shankL.rotation.x=Math.PI/2; legL.add(shankL);
 const skinMat=new T.MeshStandardMaterial({color:0xdcc6b8,roughness:.85,transparent:true,opacity:0.86,side:T.FrontSide});
-const strapMat=new T.MeshStandardMaterial({color:0x24323b,roughness:.85,side:T.DoubleSide,transparent:true});
+/* what is worn: black neoprene cuff and strap; the outer end lies on top, edges bound, hook straps and guides in dark webbing */
+const fabric=c=>new T.MeshStandardMaterial({color:c,roughness:.95,side:T.DoubleSide,transparent:true});
+const CUFF=0x1b2126, strapMat=fabric(CUFF), WORN={flap:fabric(0x20262b),trim:fabric(0x0e1215),tab:fabric(0x3b444b),mark:fabric(0xe8edf0)};
 const cloth=new T.MeshStandardMaterial({color:0xa9b6bf,roughness:.95,side:T.DoubleSide});
 const skinL=new T.MeshStandardMaterial({color:0xdcc9bd,roughness:.85,side:T.DoubleSide});
 const boneMute=new T.MeshStandardMaterial({color:0xc4d0d6,roughness:.9,transparent:true,opacity:0.75});
@@ -171,6 +173,14 @@ for(const p of LEG.parts){
     fig.tint=[]; for(let k=0;k<n;k++) if(fig.vm[k]>0||fig.rf[k]>0) fig.tint.push(k); tints.push(fig); bends.push({geo:g,rest:fig.rest,w:fig.w,K:LEG.figure_knee});
     torso.add(new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.85}))); continue }
   if(p.kind==="cloth"){ (p.group==="thigh"?legL:shankL).add(new T.Mesh(g,cloth)); continue }   /* other leg: same shape mirrored, same neutral grey as the trunk */
+  if(p.w&&(p.kind==="strap"||p.kind==="cuff"||WORN[p.kind])){ /* what is worn follows the skin under it, vertex by vertex, as the knee bends */
+    let mat=WORN[p.kind]||strapMat;
+    if(p.kind==="cuff"){ /* the cuff carries the tint of the working muscle under it, weaker than the bare skin does */
+      const n=g.attributes.position.count, col=new Float32Array(n*3), c=new T.Color(CUFF); for(let k=0;k<n;k++) col.set([c.r,c.g,c.b],k*3);
+      g.setAttribute("color",new T.BufferAttribute(col,3)); const o={geo:g,base:col.slice(),vm:buf(p.vm,Float32Array),rf:buf(p.rf,Float32Array),gain:0.5,tint:[]};
+      for(let k=0;k<n;k++) if(o.vm[k]>0||o.rf[k]>0) o.tint.push(k); tints.push(o);
+      mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.95,side:T.DoubleSide,transparent:true}) }
+    const m=new T.Mesh(g,mat); m.renderOrder=6; thigh.add(m); bends.push({geo:g,rest:g.attributes.position.array.slice(),w:buf(p.w,Float32Array),K:[0,0,0]}); continue }
   if(p.kind==="skin"||p.kind==="strap"){ const m=new T.Mesh(g,p.kind==="skin"?skinMat:strapMat); m.renderOrder=p.kind==="skin"?1:6; (p.group==="thigh"?thigh:shank).add(m); continue }
   if(p.group==="torso") continue;   /* the pelvis bone is inside the grey figure */
   const m=new T.Mesh(g,new T.MeshStandardMaterial({color:COL[p.kind],roughness:p.kind==="bone"?0.55:0.7,metalness:0}));
@@ -180,7 +190,11 @@ for(const p of LEG.parts){
 }
 {
   /* treatment couch, sized in sim/figure/pose.py: cushion top under the thighs, side edges under the fingers */
-  const S=LEG.seat, W=2*S.half, D=S.back-S.front, PAD=70, couch=new T.Group(); couch.position.set(S.x,(S.front+S.back)/2,S.top); torso.add(couch);
+  const S=LEG.seat, W=2*S.half, PAD=70;
+  /* front edge of the couch: 15 mm behind the calf when the knee hangs at its resting angle, so the leg never enters the cushion */
+  let front=S.front; { const a=REST*Math.PI/180, c=Math.cos(a), s=Math.sin(a), K=LEG.figure_knee, R=fig.rest, w=fig.w;
+    for(let k=0;k<w.length;k++){ if(w[k]<0.5) continue; const y=R[k*3+1]-K[1], z=R[k*3+2]-K[2], zz=K[2]+y*s+z*c; if(zz<S.top+5&&zz>S.top-PAD-40) front=Math.max(front,K[1]+y*c-z*s+15) } }
+  const D=S.back-front, couch=new T.Group(); couch.position.set(S.x,(front+S.back)/2,S.top); torso.add(couch);
   const r=28, sh=new T.Shape(); sh.moveTo(-W/2+r,-D/2); sh.lineTo(W/2-r,-D/2); sh.quadraticCurveTo(W/2,-D/2,W/2,-D/2+r); sh.lineTo(W/2,D/2-r); sh.quadraticCurveTo(W/2,D/2,W/2-r,D/2);
   sh.lineTo(-W/2+r,D/2); sh.quadraticCurveTo(-W/2,D/2,-W/2,D/2-r); sh.lineTo(-W/2,-D/2+r); sh.quadraticCurveTo(-W/2,-D/2,-W/2+r,-D/2);
   const pad=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:PAD-16,bevelEnabled:true,bevelThickness:8,bevelSize:8,bevelSegments:4,curveSegments:8}),new T.MeshStandardMaterial({color:0x8fa9b5,roughness:.8}));
@@ -199,18 +213,29 @@ const pcbOf=PCB=>PCB&&(()=>{ const q=buf(PCB.v,Int16Array), v=new Float32Array(q
   const c8=buf(PCB.c,Uint8Array), c=new Float32Array(c8.length), tmp=new T.Color(); for(let k=0;k<c8.length;k+=3){ tmp.setRGB(c8[k]/255,c8[k+1]/255,c8[k+2]/255,T.SRGBColorSpace); c[k]=tmp.r; c[k+1]=tmp.g; c[k+2]=tmp.b }
   const g=new T.BufferGeometry(); g.setAttribute("position",new T.BufferAttribute(v,3)); g.setAttribute("color",new T.BufferAttribute(c,3)); g.setIndex(new T.BufferAttribute(buf(PCB.f,Uint16Array),1)); return g })();
 const pcbGeos={thigh:pcbOf(LEG.rig.pcb),shank:pcbOf(LEG.rig.pcb_shank||LEG.rig.pcb)};   /* thigh: with the EMG front end; shank: XIAO only */
+const leadMat=new T.MeshStandardMaterial({color:0xb4bfc6,roughness:.6,transparent:true});
+const CH={vm:0xc8452c,rf:0x8fa6bd,ref:0x2e9e6b};   /* colour of the snap connector of each lead: the two channels as in the chart, reference green */
 for(const m of LEG.rig.modules){ const n=V(m.n), tan=new T.Vector3().crossVectors(UP,n).normalize(), g=new T.Group();
   const CS=(m.group==="shank"&&LEG.rig.case_shank)||LEG.rig.case, part=k=>{ const q=new T.BufferGeometry(); q.setAttribute("position",new T.BufferAttribute(buf(CS[k].v,Float32Array),3)); q.setIndex(new T.BufferAttribute(buf(CS[k].f,Uint16Array),1)); q.computeVertexNormals(); return q };
   const base=new T.Mesh(part("base"),new T.MeshStandardMaterial({color:0xeef0f0,roughness:.55,transparent:true})); base.renderOrder=6; g.add(base);
   const pcbGeo=pcbGeos[m.group]; if(pcbGeo){ const b=new T.Mesh(pcbGeo,new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.55,metalness:.15,transparent:true})); b.position.z=CS.z_pcb; b.rotation.z=Math.PI; b.renderOrder=6; g.add(b) }
   const lid=new T.Mesh(part("lid"),new T.MeshStandardMaterial({color:new T.Color().setRGB(.16,.45,.62,T.SRGBColorSpace),roughness:.55,transparent:true})); lid.renderOrder=6; g.add(lid);
-  g.setRotationFromMatrix(new T.Matrix4().makeBasis(tan,UP,n)); g.position.copy(V(m.p)).addScaledVector(n,0.5); G(m.group).add(g) }
+  if(CS.lead_exit){ const ex=new T.Mesh(part("lead_exit"),new T.MeshStandardMaterial({color:0x2a3035,roughness:.6,transparent:true})); ex.renderOrder=6; g.add(ex) }   /* plug of the lead harness and the first 10 mm of the leads */
+  for(const [k,c] of [["cradle",0x5c666f]]) if(CS[k]){ const q=new T.Mesh(part(k),new T.MeshStandardMaterial({color:c,roughness:.7,transparent:true})); q.renderOrder=6; g.add(q) }   /* cradle the module snaps into, sewn to the cuff or strap */
+  g.setRotationFromMatrix(new T.Matrix4().makeBasis(tan.clone().negate(),UP.clone().negate(),n));   /* worn with the mark on the lid pointing to the foot: the lead exit of the thigh module faces the knee */ g.position.copy(V(m.p)).addScaledVector(n,0.5);
+  if(m.w===undefined) G(m.group).add(g); else { const pv=new T.Group(); pv.userData.w=m.w; pv.add(g); pivots.push(pv); thigh.add(pv) } }
 for(const e of LEG.rig.electrodes){ const n=V(e.n), g=new T.Group();
-  const pad=new T.Mesh(new T.CylinderGeometry(9,9,1.4,28),new T.MeshStandardMaterial({color:0x1d2a31,roughness:.6})); pad.rotation.x=Math.PI/2; g.add(pad);
-  const stud=new T.Mesh(new T.CylinderGeometry(4.4,4.4,3,20),new T.MeshStandardMaterial({color:0xc9d1d6,roughness:.3,metalness:.7})); stud.rotation.x=Math.PI/2; stud.position.z=2.5; g.add(stud);
+  const pad=new T.Mesh(new T.CylinderGeometry(7,7,1.4,28),new T.MeshStandardMaterial({color:0x1d2a31,roughness:.6})); pad.rotation.x=Math.PI/2; g.add(pad);
+  const stud=new T.Mesh(new T.CylinderGeometry(3.6,3.6,5.4,20),new T.MeshStandardMaterial({color:0xc9d1d6,roughness:.3,metalness:.7})); stud.rotation.x=Math.PI/2; stud.position.z=3.4; g.add(stud);   /* the snap stud comes through the cuff */
+  const top=(LEG.rig.cuff_top||5.2)-1.5, cap=new T.Mesh(new T.CylinderGeometry(5.6,6.2,3.4,24),new T.MeshStandardMaterial({color:CH[e.ch]||0x8fa6bd,roughness:.5,transparent:true})); cap.rotation.x=Math.PI/2; cap.position.z=top+1.9; cap.renderOrder=6; g.add(cap);
+  const ring=new T.Mesh(new T.CylinderGeometry(8.6,8.6,0.9,28),new T.MeshStandardMaterial({color:0x7d8a93,roughness:.35,metalness:.8,transparent:true})); ring.rotation.x=Math.PI/2; ring.position.z=top+0.3; ring.renderOrder=6; g.add(ring);   /* grommet in the cuff that holds the connector */   /* the snap connector of the lead, pressed on from outside */
   g.quaternion.setFromUnitVectors(UP,n); g.position.copy(V(e.p)).addScaledVector(n,0.8); const pv=new T.Group(); pv.userData.w=e.w||0; pv.add(g); pivots.push(pv); G(e.group).add(pv) }
-const leadMat=new T.MeshStandardMaterial({color:0x33424b,roughness:.7,transparent:true});
-for(const l of LEG.rig.leads) G(l.group).add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(l.pts.map(V)),40,1.2,8),leadMat)).renderOrder=6;
+if(LEG.rig.mark){ /* printed arrowhead on the lower edge of the cuff: it is put over the middle of the patella */
+  const k=LEG.rig.mark, n=V(k.n), tan=new T.Vector3().crossVectors(UP,n).normalize(), sh=new T.Shape(); sh.moveTo(-4.5,4); sh.lineTo(4.5,4); sh.lineTo(0,-5); sh.closePath();
+  const m=new T.Mesh(new T.ShapeGeometry(sh),new T.MeshStandardMaterial({color:0xe8edf0,roughness:.9,side:T.DoubleSide,transparent:true})); m.renderOrder=6;
+  m.setRotationFromMatrix(new T.Matrix4().makeBasis(tan,UP,n)); m.position.copy(V(k.p)); const pv=new T.Group(); pv.userData.w=k.w||0; pv.add(m); pivots.push(pv); thigh.add(pv) }
+const leads=[]; for(const l of LEG.rig.leads){ const m=new T.Mesh(new T.BufferGeometry(),leadMat); m.renderOrder=6; G(l.group).add(m); leads.push({m,l}) }
+const leadGeo=(l,flex)=>new T.TubeGeometry(new T.CatmullRomCurve3(l.pts.map((p,k)=>{ const a=flex*((l.w&&l.w[k])||0), c=Math.cos(a), s=Math.sin(a); return new T.Vector3(p[0],p[1]*c-p[2]*s,p[1]*s+p[2]*c) })),40,l.r||1.2,8);
 let az=-0.6, el=0.6, dist=1700, drag=null; const look=new T.Vector3(-20,-70,-40);
 cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
 cv.onpointermove=e=>{if(!drag)return;az-=(e.clientX-drag[0])*0.008;el=Math.max(-1.2,Math.min(1.3,el+(e.clientY-drag[1])*0.008));drag=[e.clientX,e.clientY];render3d()};
@@ -223,13 +248,14 @@ function render3d(){
   if(cv.width!==Math.floor(r.width*k)||cv.height!==Math.floor(r.height*k)){rd.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
   const flex=Math.max(0,REST-f.ext)*Math.PI/180; shank.rotation.x=flex;
   if(bends.flex!==flex){ bends.flex=flex; for(const pv of pivots) pv.rotation.x=flex*pv.userData.w;
+    for(const o of leads){ o.m.geometry.dispose(); o.m.geometry=leadGeo(o.l,flex) }
     for(const o of bends){ const P=o.geo.attributes.position.array, R=o.rest, K=o.K;
       for(let k=0;k<o.w.length;k++){ const w=o.w[k]; if(!w) continue; const a=flex*w, c=Math.cos(a), s=Math.sin(a), y=R[k*3+1]-K[1], z=R[k*3+2]-K[2];
         P[k*3+1]=K[1]+y*c-z*s; P[k*3+2]=K[2]+y*s+z*c }
       o.geo.attributes.position.needsUpdate=true; o.geo.computeVertexNormals() } }
   const cal=f.state==="calibration", av=cal?0:level(f.effort||0), ar=cal?0:level(f.effort_rf||0);
   for(const o of tints) if(o.av!==av||o.ar!==ar){ o.av=av; o.ar=ar; const C=o.geo.attributes.color.array, B=o.base;
-    for(const k of o.tint){ const w=Math.min(1,o.vm[k]*av+o.rf[k]*ar)*0.85; C[k*3]=B[k*3]+(HOT.r-B[k*3])*w; C[k*3+1]=B[k*3+1]+(HOT.g-B[k*3+1])*w; C[k*3+2]=B[k*3+2]+(HOT.b-B[k*3+2])*w }
+    for(const k of o.tint){ const w=Math.min(1,o.vm[k]*av+o.rf[k]*ar)*0.85*(o.gain||1); C[k*3]=B[k*3]+(HOT.r-B[k*3])*w; C[k*3+1]=B[k*3+1]+(HOT.g-B[k*3+1])*w; C[k*3+2]=B[k*3+2]+(HOT.b-B[k*3+2])*w }
     o.geo.attributes.color.needsUpdate=true }
   cam.position.set(look.x+dist*Math.cos(el)*Math.sin(az),look.y+dist*Math.sin(el),look.z+dist*Math.cos(el)*Math.cos(az)); cam.lookAt(look); cam.updateMatrixWorld(); scene.updateMatrixWorld(true); rd.render(scene,cam);
 }
