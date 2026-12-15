@@ -1,7 +1,7 @@
 """
 Sensor module, parametric model (build123d). Sizes come from parameters.csv.
 
-    python cad/module.py            # writes cad/out/module.step, module.glb, checks.json
+    python cad/module.py            # writes cad/out/module.step, module_shank.step, module.glb, checks.json
 
 Bodies: base, lid, carrier board, battery, Seeed XIAO nRF52840 Sense (board, shield, USB-C),
 EMG front end, charging pads, magnets; the cradle the module snaps into.
@@ -229,6 +229,8 @@ def main():
     export_gltf(assembly, str(OUT / "module.glb"), binary=True, linear_deflection=0.05)
     _, shank = build(leads=0)                              # shank unit: same case without the plug opening
     export_gltf(Compound(label="sensor_module_shank", children=[shank[k] for k in ("base", "lid", "cradle")]), str(OUT / "module_shank.glb"), binary=True, linear_deflection=0.05)
+    # shank unit as a full assembly for CAD: no plug opening, and a board without the EMG front end and its lead socket
+    export_step(Compound(label="sensor_module_shank", children=[v for k, v in shank.items() if k not in ("emg_front_end", "emg_inputs")]), OUT / "module_shank.step")
     result = checks(p, parts)
     json.dump(result, open(OUT / "checks.json", "w"), indent=1)
     print(json.dumps(result, indent=1))

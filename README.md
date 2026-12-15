@@ -199,7 +199,7 @@ Only needed after a change; the outputs are in the repository. Tools: KiCad 10 (
 | Route | `java -jar freerouting.jar -de hw/out/<board>.dsn -do hw/out/<board>.ses -mp 30` | `.ses` |
 | Ground pour, save | `K hw/build_board.py finish [shank]` | routed `.kicad_pcb` |
 | 3D export | `kicad-cli pcb export glb --subst-models --include-tracks --include-pads --include-zones --include-silkscreen --include-soldermask` | `hw/out/<board>.glb` |
-| Case | `python cad/module.py && python cad/viewer.py` | `cad/out/module.step`, `.glb`, `module_viewer.html` |
+| Case | `python cad/module.py && python cad/viewer.py` | `cad/out/module.step`, `module_shank.step`, `.glb`, `module_viewer.html` |
 | Figure | `blender -b --python sim/figure/pose.py` | `sim/figure/figure.json` |
 | Scene | `python sim/anatomy/build.py` | `sim/anatomy/leg.json` |
 

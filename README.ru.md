@@ -197,7 +197,7 @@ Freerouting 2.6 с Java 25, Blender 4.5 с расширением MPFB. `K` оз
 | Трассировка | `java -jar freerouting.jar -de hw/out/<плата>.dsn -do hw/out/<плата>.ses -mp 30` | `.ses` |
 | Полигоны земли, сохранение | `K hw/build_board.py finish [shank]` | разведённая `.kicad_pcb` |
 | Экспорт 3D | `kicad-cli pcb export glb --subst-models --include-tracks --include-pads --include-zones --include-silkscreen --include-soldermask` | `hw/out/<плата>.glb` |
-| Корпус | `python cad/module.py && python cad/viewer.py` | `cad/out/module.step`, `.glb`, `module_viewer.html` |
+| Корпус | `python cad/module.py && python cad/viewer.py` | `cad/out/module.step`, `module_shank.step`, `.glb`, `module_viewer.html` |
 | Фигура | `blender -b --python sim/figure/pose.py` | `sim/figure/figure.json` |
 | Сцена | `python sim/anatomy/build.py` | `sim/anatomy/leg.json` |
 
