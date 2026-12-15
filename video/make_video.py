@@ -105,8 +105,9 @@ def main():
     def module(n=int(8 * FPS)):
       urls = [(ROOT / "cad/out/module_viewer.html").as_uri() + f"?snap=1&clean=1&still=1&ex={ease(np.clip((k / (n - 1) - 0.25) / 0.45, 0, 1)):.3f}&az={0.5 + 1.9 * k / (n - 1):.3f}" for k in range(n)]
       for k, im in enumerate(shots(urls, batch=12)):
-        cw, ch = int(W * 0.76), int(VH * 0.76)                         # the page without its panels, centre enlarged
-        im = im.crop(((W - cw) // 2, (VH - ch) // 2, (W + cw) // 2, (VH + ch) // 2)).resize((W, VH), Image.LANCZOS)
+        cw, ch = int(W * 0.88), int(VH * 0.88)                         # the page without its panels, centre enlarged; the taken-apart
+        top = (VH - ch) // 2 + 53                                      # module sits 53 px below the page centre and is 768 px tall
+        im = im.crop(((W - cw) // 2, top, (W + cw) // 2, top + ch)).resize((W, VH), Image.LANCZOS)
         yield caption(im, "Сенсорный модуль", [("Исполнения", "бедро / голень"), ("Габариты", "46 × 28 × 14,2 мм"), ("Аккумулятор", "140 мА·ч")])
         print("module", k + 1, n, flush=True)
     scene(module())
